@@ -37,12 +37,14 @@ test.describe("préférences : langue et thème", () => {
 
     await page.getByRole("radio", { name: "Sombre" }).check();
     await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect(page.getByText("Préférences enregistrées.")).toBeVisible();
 
     await page.reload();
     await expect(page.locator("html")).toHaveClass(/dark/);
 
     await page.getByRole("radio", { name: "Clair" }).check();
     await expect(page.locator("html")).not.toHaveClass(/dark/);
+    await expect(page.getByText("Préférences enregistrées.")).toBeVisible();
   });
 
   test("les préférences suivent le compte sur un autre appareil", async ({
@@ -57,6 +59,7 @@ test.describe("préférences : langue et thème", () => {
     ).toBeVisible();
     await page.getByRole("radio", { name: "Dunkel" }).check();
     await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect(page.getByText("Einstellungen gespeichert.")).toBeVisible();
 
     // autre navigateur, sans cookie de préférence
     const other = await browser.newContext({ locale: "fr-FR" });
@@ -72,8 +75,7 @@ test.describe("préférences : langue et thème", () => {
 
   test("on peut changer de langue avant de se connecter", async ({ page }) => {
     await page.goto("/login");
-    // l'étiquette du sélecteur change avec la langue (« Langue » → « Language ») :
-    // on le cible par son identifiant
+
     const picker = page.locator("#quick-locale");
     await picker.selectOption("en");
     await expect(page.getByText("Sign in to TemkiLab")).toBeVisible();

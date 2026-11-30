@@ -27,9 +27,6 @@ export async function login(page: Page, email: string, password = PASSWORD) {
   await page.getByRole("button", { name: "Se connecter" }).click();
 }
 
-// Comme login(), mais attend d'être réellement connecté (redirection vers
-// /). À utiliser quand la suite du test a besoin de la session : sans
-// cela, un goto() immédiat annule la connexion en cours.
 export async function loginAndWait(
   page: Page,
   email: string,
@@ -44,7 +41,7 @@ export async function signUpAndLogin(page: Page, name = "Testeur") {
   await register(page, name, email);
   await login(page, email);
   await expect(
-    page.getByRole("heading", { name: "Tableau de bord", level: 1 }),
+    page.getByRole("heading", { name: "Simulateur", level: 1 }),
   ).toBeVisible();
   return email;
 }

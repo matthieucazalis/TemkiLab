@@ -46,6 +46,7 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --font-display: "Outward", var(--font-geist-sans), system-ui, sans-serif;
   --color-coat-a: var(--coat-a);
   --color-coat-b: var(--coat-b);
   --color-stage: var(--stage);
@@ -55,93 +56,92 @@
   --color-stage-line: var(--stage-line);
 }
 
-/* Palette « fleurs » : chicorée (#afbdf1), glycine, pivoine, primevère.
-   Jamais de blanc ni de noir purs : papier lavande et encre prune. */
+/* Palette tirée des photos du site : bleu de crépuscule, ciel crème doré,
+   feuillage presque noir. Jamais de blanc ni de noir purs. */
 :root {
-  --background: #f5f3fb;
-  --foreground: #2a2940;
-  --card: #faf9fe;
-  --card-foreground: #2a2940;
-  --popover: #faf9fe;
-  --popover-foreground: #2a2940;
-  --primary: #afbdf1;
-  --primary-foreground: #252440;
-  --secondary: #e9e6f6;
-  --secondary-foreground: #2a2940;
-  --muted: #ebe8f6;
-  --muted-foreground: #66647f;
-  --accent: #e4e0f4;
-  --accent-foreground: #2a2940;
-  --destructive: #c0475f;
-  --border: #dedaee;
-  --input: #d6d2e8;
-  --ring: #8396e3;
-  --chart-1: #afbdf1;
-  --chart-2: #cdb4ea;
-  --chart-3: #f0b7cf;
-  --chart-4: #f2dba2;
-  --chart-5: #b9d6c0;
+  --background: #f5f3e6;
+  --foreground: #1b2430;
+  --card: #faf9ee;
+  --card-foreground: #1b2430;
+  --popover: #faf9ee;
+  --popover-foreground: #1b2430;
+  --primary: #2f5e8c;
+  --primary-foreground: #f8f6e9;
+  --secondary: #e8e9dc;
+  --secondary-foreground: #1b2430;
+  --muted: #ebebdd;
+  --muted-foreground: #5d6670;
+  --accent: #dde6e4;
+  --accent-foreground: #1b2430;
+  --destructive: #b9473f;
+  --border: #dad9c6;
+  --input: #cdcebb;
+  --ring: #4a7fb0;
+  --chart-1: #2f5e8c;
+  --chart-2: #7fa9d6;
+  --chart-3: #d9b866;
+  --chart-4: #8b9a7a;
+  --chart-5: #1b2430;
   --radius: 1rem;
-  --sidebar: #ece9f8;
-  --sidebar-foreground: #2a2940;
-  --sidebar-primary: #afbdf1;
-  --sidebar-primary-foreground: #252440;
-  --sidebar-accent: #dcd8f1;
-  --sidebar-accent-foreground: #2a2940;
-  --sidebar-border: #d9d5ee;
-  --sidebar-ring: #8396e3;
+  --sidebar: #ecebdb;
+  --sidebar-foreground: #1b2430;
+  --sidebar-primary: #2f5e8c;
+  --sidebar-primary-foreground: #f8f6e9;
+  --sidebar-accent: #dbe3e0;
+  --sidebar-accent-foreground: #1b2430;
+  --sidebar-border: #d8d7c4;
+  --sidebar-ring: #4a7fb0;
 
-  /* Reflets : chicorée → pivoine (cadre actif, focale, point de mise au point) */
-  --coat-a: #8396e3;
-  --coat-b: #e59abc;
+  /* Reflets : bleu de crépuscule → or du ciel */
+  --coat-a: #3f78aa;
+  --coat-b: #d9b866;
   --coat: linear-gradient(135deg, var(--coat-a), var(--coat-b));
 
-  /* La scène suit aussi le thème */
-  --stage: #e8e5f5;
-  --stage-glow: #f7f5fd;
-  --stage-2: #f6f4fc;
-  --stage-fg: #2a2940;
-  --stage-muted: #66647f;
-  --stage-line: rgba(42, 41, 64, 0.14);
+  --stage: #e3e9e4;
+  --stage-glow: #f8f7ea;
+  --stage-2: #f9f8ee;
+  --stage-fg: #1b2430;
+  --stage-muted: #5d6670;
+  --stage-line: rgba(27, 36, 48, 0.14);
 }
 
 .dark {
-  --background: #1e1d2d;
-  --foreground: #eceaf7;
-  --card: #282738;
-  --card-foreground: #eceaf7;
-  --popover: #282738;
-  --popover-foreground: #eceaf7;
-  --primary: #afbdf1;
-  --primary-foreground: #1e1d2d;
-  --secondary: #2f2e42;
-  --secondary-foreground: #eceaf7;
-  --muted: #2b2a3d;
-  --muted-foreground: #a9a7c3;
-  --accent: #34334a;
-  --accent-foreground: #eceaf7;
-  --destructive: #ef8a9f;
-  --border: rgba(236, 234, 247, 0.12);
-  --input: rgba(236, 234, 247, 0.16);
-  --ring: #afbdf1;
-  --sidebar: #252436;
-  --sidebar-foreground: #eceaf7;
-  --sidebar-primary: #afbdf1;
-  --sidebar-primary-foreground: #1e1d2d;
-  --sidebar-accent: #34334a;
-  --sidebar-accent-foreground: #eceaf7;
-  --sidebar-border: rgba(236, 234, 247, 0.1);
-  --sidebar-ring: #afbdf1;
+  --background: #0f1c2c;
+  --foreground: #e6edf4;
+  --card: #162639;
+  --card-foreground: #e6edf4;
+  --popover: #162639;
+  --popover-foreground: #e6edf4;
+  --primary: #8fb4dc;
+  --primary-foreground: #0f1c2c;
+  --secondary: #1d3149;
+  --secondary-foreground: #e6edf4;
+  --muted: #192b40;
+  --muted-foreground: #9fb0c4;
+  --accent: #1f354f;
+  --accent-foreground: #e6edf4;
+  --destructive: #ef8f86;
+  --border: rgba(230, 237, 244, 0.12);
+  --input: rgba(230, 237, 244, 0.16);
+  --ring: #8fb4dc;
+  --sidebar: #0c1725;
+  --sidebar-foreground: #e6edf4;
+  --sidebar-primary: #8fb4dc;
+  --sidebar-primary-foreground: #0f1c2c;
+  --sidebar-accent: #1d3149;
+  --sidebar-accent-foreground: #e6edf4;
+  --sidebar-border: rgba(230, 237, 244, 0.1);
+  --sidebar-ring: #8fb4dc;
 
-  --coat-a: #afbdf1;
-  --coat-b: #f2b3cf;
+  --coat-a: #7fa9d6;
+  --coat-b: #e6cf8f;
 
-  --stage: #1a1a2a;
-  --stage-glow: #2a2a42;
-  --stage-2: #262637;
-  --stage-fg: #eceaf7;
-  --stage-muted: #a9a7c3;
-  --stage-line: rgba(236, 234, 247, 0.14);
+  --stage: #0b1624;
+  --stage-glow: #1b3552;
+  --stage-2: #14253a;
+  --stage-fg: #e6edf4;
+  --stage-muted: #9fb0c4;
+  --stage-line: rgba(230, 237, 244, 0.14);
 }
 
 @layer base {
@@ -157,6 +157,20 @@
 }
 
 /* ---------- Éléments propres à TemkiLab ---------- */
+
+/* Typo des titres sur photo : Outward (freefaces.gallery).
+   Dépose le fichier dans public/fonts/ (outward.woff2, .otf ou .ttf).
+   Tant qu'il est absent, le navigateur utilise Geist. */
+@font-face {
+  font-family: "Outward";
+  src:
+    url("/fonts/outward.woff2") format("woff2"),
+    url("/fonts/outward.otf") format("opentype"),
+    url("/fonts/outward.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Bordure dégradée « revêtement de lentille » (élément actif) */
 .coat-ring {

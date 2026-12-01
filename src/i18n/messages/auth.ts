@@ -14,6 +14,14 @@ const fr = {
   noAccount: "Pas de compte ?",
   createAccount: "Créer un compte",
   hasAccount: "Déjà un compte ?",
+  loginSubtitle: "Entre tes identifiants pour retrouver tes setups.",
+  registerSubtitle: "Quelques secondes suffisent pour commencer.",
+  heroLoginTitle: "Retrouve ton cadre.",
+  heroLoginText:
+    "Tes objectifs, tes réglages et tes scènes t'attendent là où tu les avais laissés.",
+  heroRegisterTitle: "Cadre ton premier regard.",
+  heroRegisterText:
+    "Crée un compte gratuit pour tester objectifs, ouvertures et cadrages avant d'investir.",
   registered: "Compte créé. Tu peux maintenant te connecter.",
   accountDeleted:
     "Ton compte a été supprimé. Tes données personnelles sont effacées.",
@@ -52,6 +60,14 @@ const en: DeepStrings<typeof fr> = {
   noAccount: "No account yet?",
   createAccount: "Create an account",
   hasAccount: "Already have an account?",
+  loginSubtitle: "Enter your details to get your setups back.",
+  registerSubtitle: "It only takes a few seconds.",
+  heroLoginTitle: "Find your frame again.",
+  heroLoginText:
+    "Your lenses, settings and scenes are waiting right where you left them.",
+  heroRegisterTitle: "Frame your first look.",
+  heroRegisterText:
+    "Create a free account to try lenses, apertures and framings before you invest.",
   registered: "Account created. You can now sign in.",
   accountDeleted:
     "Your account has been deleted. Your personal data is erased.",
@@ -90,6 +106,14 @@ const de: DeepStrings<typeof fr> = {
   noAccount: "Noch kein Konto?",
   createAccount: "Konto erstellen",
   hasAccount: "Schon ein Konto?",
+  loginSubtitle: "Gib deine Daten ein, um deine Setups wiederzufinden.",
+  registerSubtitle: "Es dauert nur ein paar Sekunden.",
+  heroLoginTitle: "Finde deinen Bildausschnitt wieder.",
+  heroLoginText:
+    "Deine Objektive, Einstellungen und Szenen warten dort, wo du sie verlassen hast.",
+  heroRegisterTitle: "Rahme deinen ersten Blick.",
+  heroRegisterText:
+    "Erstelle ein kostenloses Konto, um Objektive, Blenden und Bildausschnitte zu testen, bevor du investierst.",
   registered: "Konto erstellt. Du kannst dich jetzt anmelden.",
   accountDeleted:
     "Dein Konto wurde gelöscht. Deine persönlichen Daten sind entfernt.",

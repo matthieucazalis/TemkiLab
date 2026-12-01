@@ -1,0 +1,10 @@
+Police "Outward" (https://www.freefaces.gallery/typefaces/outward)
+
+Dépose ici le fichier téléchargé, avec l'un de ces noms :
+  outward.woff2   (idéal)
+  outward.otf
+  outward.ttf
+
+Il est utilisé pour les titres sur photo (pages connexion, inscription, vitrine).
+Tant que le fichier est absent, le site utilise Geist à la place.
+Vérifie la licence de la police avant une mise en ligne publique.

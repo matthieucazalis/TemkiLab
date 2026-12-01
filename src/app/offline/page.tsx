@@ -6,58 +6,53 @@ export async function generateMetadata() {
   return { title: t("common.offlineTitle") };
 }
 
+// Cette page est mise en cache par le service worker et affichée SANS réseau :
+// elle ne doit donc dépendre de rien d'extérieur (ni Tailwind, ni JavaScript).
+// Style en ligne, icône en SVG intégré, simple lien pour réessayer.
+// Le thème sombre vient de la classe « dark » de <html> (réglage « sombre »,
+// ou « système » via le petit script du layout, lui aussi en ligne).
 const STYLE = `
-.off-wrap{
-  --off-bg:#f5f3fb;--off-fg:#2a2940;--off-muted:#66647f;
-  --off-border:#dedaee;--off-primary:#afbdf1;--off-primary-fg:#252440;
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:16px;padding:24px;text-align:center;
-  background:var(--off-bg);color:var(--off-fg);
+html{background:#f5f3e6}
+html.dark{background:#0f1c2c}
+body{margin:0}
+/* lien d'évitement du layout : masqué tant qu'il n'a pas le focus */
+a[href="#main-content"]:not(:focus){
+  position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+}
+.off{
+  --bg:#f5f3e6;--fg:#1b2430;--muted:#5d6670;--btn:#2f5e8c;--btn-fg:#f8f6e9;
+  min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:12px;padding:24px;text-align:center;
+  background:var(--bg);color:var(--fg);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  html:not(.light) .off-wrap{
-    --off-bg:#1e1d2d;--off-fg:#eceaf7;--off-muted:#a9a7c3;
-    --off-border:#3d3c55;--off-primary:#eceaf7;--off-primary-fg:#1e1d2d;
-  }
+html.dark .off{
+  --bg:#0f1c2c;--fg:#e6edf4;--muted:#9fb0c4;--btn:#8fb4dc;--btn-fg:#0f1c2c;
 }
-html.dark .off-wrap{
-  --off-bg:#1e1d2d;--off-fg:#eceaf7;--off-muted:#a9a7c3;
-  --off-border:#3d3c55;--off-primary:#eceaf7;--off-primary-fg:#1e1d2d;
+.off svg{color:var(--muted)}
+.off h1{margin:0;font-size:24px;font-weight:700}
+.off p{margin:0;max-width:320px;font-size:15px;line-height:1.5;color:var(--muted)}
+.off a{
+  margin-top:8px;padding:10px 22px;border-radius:999px;
+  background:var(--btn);color:var(--btn-fg);
+  font-size:15px;font-weight:600;text-decoration:none;
 }
-.off-card{
-  max-width:360px;width:100%;display:flex;flex-direction:column;
-  align-items:center;gap:12px;padding:32px 24px;
-  border:1px solid var(--off-border);border-radius:16px;
-}
-.off-icon{display:inline-flex;color:var(--off-muted)}
-.off-title{margin:0;font-size:22px;font-weight:700}
-.off-text{margin:0;font-size:14px;line-height:1.5;color:var(--off-muted)}
-.off-btn{
-  margin-top:8px;display:inline-block;padding:9px 18px;border-radius:10px;
-  background:var(--off-primary);color:var(--off-primary-fg);
-  font-size:14px;font-weight:600;text-decoration:none;
-}
-.off-btn:focus-visible{outline:2px solid var(--off-primary);outline-offset:2px}
+.off a:focus-visible{outline:2px solid var(--btn);outline-offset:3px}
 `;
 
 export default async function OfflinePage() {
   const t = await getT();
+
   return (
-    <main id="main-content" className="off-wrap">
+    <main id="main-content" className="off">
       <style>{STYLE}</style>
-      <div className="off-card">
-        <span className="off-icon" aria-hidden="true">
-          <AppIcon name="offline" size={44} />
-        </span>
-        <h1 className="off-title">{t("common.offlineTitle")}</h1>
-        <p className="off-text">{t("common.offlineText")}</p>
-        {/* Lien classique voulu : on veut une vraie navigation, pas une
-            transition côté client, qui échouerait sans réseau. */}
-        <a href="/dashboard" className="off-btn">
-          {t("common.retry")}
-        </a>
-      </div>
+      <AppIcon name="offline" size={48} />
+      <h1>{t("common.offlineTitle")}</h1>
+      <p>{t("common.offlineText")}</p>
+      {/* Lien classique voulu : une vraie navigation (pas de transition
+          côté client, qui échouerait sans réseau). */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      <a href="/">{t("common.retry")}</a>
     </main>
   );
 }

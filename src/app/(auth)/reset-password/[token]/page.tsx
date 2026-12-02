@@ -1,7 +1,12 @@
 import Link from "next/link";
+import {
+  AuthIntro,
+  AuthNote,
+  authLink,
+  authStack,
+} from "@/components/auth/auth-parts";
 import { getT } from "@/i18n/server";
 import { isResetTokenValid } from "@/services/password-reset.service";
-import { AuthFormShell } from "@/components/auth/auth-form-shell";
 import { ResetPasswordForm } from "./reset-password-form";
 
 export async function generateMetadata() {
@@ -20,16 +25,16 @@ export default async function ResetPasswordPage({
   if (valid) return <ResetPasswordForm token={token} />;
 
   return (
-    <AuthFormShell title={t("auth.resetTitle")}>
-      <p className="text-sm text-red-600 dark:text-red-400" role="alert">
-        {t("auth.resetInvalid")}
-      </p>
-      <Link
-        href="/forgot-password"
-        className="text-sm font-medium text-primary underline underline-offset-4"
-      >
-        {t("auth.resetRequestNew")}
-      </Link>
-    </AuthFormShell>
+    <>
+      <AuthIntro title={t("auth.resetTitle")} />
+      <div className={authStack}>
+        <AuthNote tone="error">{t("auth.resetInvalid")}</AuthNote>
+        <p className="text-sm">
+          <Link href="/forgot-password" className={authLink}>
+            {t("auth.resetRequestNew")}
+          </Link>
+        </p>
+      </div>
+    </>
   );
 }

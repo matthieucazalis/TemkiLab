@@ -3,10 +3,18 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { loginAction } from "../actions";
+import {
+  AuthIntro,
+  AuthNote,
+  authButton,
+  authStack,
+  authInput,
+  authLabel,
+  authLink,
+} from "@/components/auth/auth-parts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { AuthFormShell } from "@/components/auth/auth-form-shell";
 import { useT } from "@/i18n/client";
 
 export function LoginForm({
@@ -27,90 +35,66 @@ export function LoginForm({
     : "/register";
 
   return (
-    <AuthFormShell
-      title={t("auth.loginTitle")}
-      subtitle={t("auth.loginSubtitle")}
-    >
-      <form action={action} className="space-y-4">
+    <>
+      <AuthIntro
+        title={t("auth.loginTitle")}
+        subtitle={t("auth.loginSubtitle")}
+      />
+      <form action={action} className={authStack}>
         {callbackUrl && (
           <input type="hidden" name="callbackUrl" value={callbackUrl} />
         )}
-        {registered && (
-          <p
-            className="text-sm text-green-600 dark:text-green-400"
-            role="status"
-          >
-            {t("auth.registered")}
-          </p>
-        )}
-        {reset && (
-          <p
-            className="text-sm text-green-600 dark:text-green-400"
-            role="status"
-          >
-            {t("auth.resetDone")}
-          </p>
-        )}
+        {registered && <AuthNote tone="success">{t("auth.registered")}</AuthNote>}
+        {reset && <AuthNote tone="success">{t("auth.resetDone")}</AuthNote>}
         {deleted && (
-          <p
-            className="text-sm text-green-600 dark:text-green-400"
-            role="status"
-          >
-            {t("auth.accountDeleted")}
-          </p>
+          <AuthNote tone="success">{t("auth.accountDeleted")}</AuthNote>
         )}
+
         <div className="space-y-2">
-          <Label htmlFor="email">{t("auth.email")}</Label>
+          <Label htmlFor="email" className={authLabel}>
+            {t("auth.email")}
+          </Label>
           <Input
-            className="h-11 rounded-xl"
             id="email"
             name="email"
             type="email"
             autoComplete="email"
             required
+            className={authInput}
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="password">{t("auth.password")}</Label>
+          <Label htmlFor="password" className={authLabel}>
+            {t("auth.password")}
+          </Label>
           <Input
-            className="h-11 rounded-xl"
             id="password"
             name="password"
             type="password"
             autoComplete="current-password"
             required
+            className={authInput}
           />
-        </div>
-        <p className="text-right text-sm">
-          <Link
-            href="/forgot-password"
-            className="font-medium text-primary underline underline-offset-4"
-          >
-            {t("auth.forgotLink")}
-          </Link>
-        </p>
-        {state?.error && (
-          <p className="text-sm text-red-600 dark:text-red-400" role="alert">
-            {state.error}
+          <p className="text-right text-sm">
+            <Link href="/forgot-password" className={authLink}>
+              {t("auth.forgotLink")}
+            </Link>
           </p>
-        )}
-        <Button
-          type="submit"
-          className="h-11 w-full rounded-xl"
-          disabled={pending}
-        >
+        </div>
+
+        {state?.error && <AuthNote tone="error">{state.error}</AuthNote>}
+
+        <Button type="submit" className={authButton} disabled={pending}>
           {pending ? t("auth.loggingIn") : t("auth.login")}
         </Button>
-        <p className="text-center text-sm">
+
+        <p className="pt-1 text-center text-sm text-auth-muted">
           {t("auth.noAccount")}{" "}
-          <Link
-            href={registerHref}
-            className="font-medium text-primary underline underline-offset-4"
-          >
+          <Link href={registerHref} className={authLink}>
             {t("auth.createAccount")}
           </Link>
         </p>
       </form>
-    </AuthFormShell>
+    </>
   );
 }

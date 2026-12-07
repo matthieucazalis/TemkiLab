@@ -43,8 +43,6 @@ export default async function RootLayout({
   const t = await getT();
 
   return (
-    // suppressHydrationWarning : en mode « système », un script modifie la
-    // classe de <html> avant l'hydratation.
     <html
       lang={locale}
       suppressHydrationWarning

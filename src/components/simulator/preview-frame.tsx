@@ -105,7 +105,7 @@ export function PreviewFrame({
       viewBox={`0 0 ${width} ${HEIGHT}`}
       preserveAspectRatio="xMidYMid meet"
       onClick={handleClick}
-      className={`size-full max-h-full max-w-full text-stage-fg drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)] ${
+      className={`size-full max-h-full max-w-full text-stage-fg drop-shadow-[0_20px_40px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)] ${
         render ? "cursor-crosshair" : ""
       }`}
     >

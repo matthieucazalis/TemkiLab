@@ -28,7 +28,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
     <>
       <nav
         aria-label={t("nav.mainLabel")}
-        className="fixed bottom-3 left-3 top-3 z-40 hidden w-16 flex-col items-center justify-between rounded-3xl bg-sidebar py-4 text-sidebar-foreground shadow-[0_8px_30px_-12px_rgba(42,41,64,0.35)] md:flex"
+        className="fixed bottom-3 left-3 top-3 z-40 hidden w-16 flex-col items-center justify-between rounded-3xl bg-sidebar py-4 text-sidebar-foreground shadow-[0_8px_30px_-12px_rgba(27,36,48,0.35)] md:flex"
       >
         <div className="flex flex-col items-center gap-6">
           <Link
@@ -86,7 +86,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
 
       <nav
         aria-label={t("nav.mainLabel")}
-        className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex rounded-3xl bg-sidebar px-1 text-sidebar-foreground shadow-[0_8px_30px_-12px_rgba(42,41,64,0.4)] md:hidden"
+        className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex rounded-3xl bg-sidebar px-1 text-sidebar-foreground shadow-[0_8px_30px_-12px_rgba(27,36,48,0.4)] md:hidden"
       >
         <NavLinks items={[...items, accountItem]} orientation="bar" />
       </nav>

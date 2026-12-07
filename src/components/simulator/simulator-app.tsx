@@ -152,7 +152,7 @@ export function SimulatorApp({
           {profiles.length === 0 && lenses.length === 0 && (
             <p
               role="status"
-              className="absolute inset-x-4 top-3 z-10 rounded-md bg-black/50 px-3 py-2 text-center text-xs text-stage-muted"
+              className="absolute inset-x-4 top-3 z-10 rounded-md bg-stage-2/90 px-3 py-2 text-center text-xs text-stage-muted ring-1 ring-stage-line backdrop-blur"
             >
               {t("simulator.emptyCatalog")}
             </p>
@@ -175,7 +175,7 @@ export function SimulatorApp({
           {t(scene ? "simulator.preview.noteScene" : "simulator.preview.note")}
         </p>
 
-        <div className="border-t border-stage-line bg-black/20">
+        <div className="border-t border-stage-line bg-stage-fg/5">
           <ExposureDeck sim={sim} lens={lens} dispatch={dispatch} />
           <SceneStrip sceneId={sim.sceneId} dispatch={dispatch} />
         </div>

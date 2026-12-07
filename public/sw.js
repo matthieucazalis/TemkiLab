@@ -1,4 +1,4 @@
-const CACHE = "temkilab-offline-v2";
+const CACHE = "temkilab-offline-v3";
 const OFFLINE_URL = "/offline";
 
 self.addEventListener("install", (event) => {

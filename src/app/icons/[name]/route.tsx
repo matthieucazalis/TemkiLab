@@ -25,8 +25,8 @@ export async function GET(
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#afbdf1",
-        color: "#252440",
+        background: "#2f5e8c",
+        color: "#f8f6e9",
         fontSize: Math.round(size * (maskable ? 0.42 : 0.58)),
         borderRadius: maskable ? 0 : Math.round(size * 0.2),
       }}

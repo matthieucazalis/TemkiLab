@@ -2,6 +2,8 @@ import type { DeepStrings } from "./types";
 
 const fr = {
   loginTitle: "Connexion à TemkiLab",
+  loginSubtitle: "Content de te revoir.",
+  registerSubtitle: "Quelques secondes, et ton espace est prêt.",
   registerTitle: "Créer un compte",
   email: "Email",
   password: "Mot de passe",
@@ -36,10 +38,20 @@ const fr = {
   resetDone: "Mot de passe modifié. Tu peux maintenant te connecter.",
   backToLogin: "Retour à la connexion",
   logout: "Se déconnecter",
+  art: {
+    loginHeadline: "Retrouve ta lumière.",
+    loginText:
+      "Tes setups, tes réglages, tes objectifs : tout est là où tu les as laissés.",
+    registerHeadline: "Cadre avant de shooter.",
+    registerText:
+      "Crée ton compte et compare focales, ouvertures et objectifs avant de les acheter.",
+  },
 };
 
 const en: DeepStrings<typeof fr> = {
   loginTitle: "Sign in to TemkiLab",
+  loginSubtitle: "Good to see you again.",
+  registerSubtitle: "It takes a few seconds, then your space is ready.",
   registerTitle: "Create an account",
   email: "Email",
   password: "Password",
@@ -74,10 +86,20 @@ const en: DeepStrings<typeof fr> = {
   resetDone: "Password changed. You can now sign in.",
   backToLogin: "Back to sign in",
   logout: "Sign out",
+  art: {
+    loginHeadline: "Find your light.",
+    loginText:
+      "Your setups, settings and lenses are right where you left them.",
+    registerHeadline: "Frame it before you shoot.",
+    registerText:
+      "Create an account and compare focal lengths, apertures and lenses before you buy.",
+  },
 };
 
 const de: DeepStrings<typeof fr> = {
   loginTitle: "Anmeldung bei TemkiLab",
+  loginSubtitle: "Schön, dich wiederzusehen.",
+  registerSubtitle: "Nur wenige Sekunden, dann ist dein Bereich bereit.",
   registerTitle: "Konto erstellen",
   email: "E-Mail",
   password: "Passwort",
@@ -112,6 +134,14 @@ const de: DeepStrings<typeof fr> = {
   resetDone: "Passwort geändert. Du kannst dich jetzt anmelden.",
   backToLogin: "Zurück zur Anmeldung",
   logout: "Abmelden",
+  art: {
+    loginHeadline: "Finde dein Licht.",
+    loginText:
+      "Deine Setups, Einstellungen und Objektive warten dort, wo du sie gelassen hast.",
+    registerHeadline: "Erst rahmen, dann auslösen.",
+    registerText:
+      "Erstelle ein Konto und vergleiche Brennweiten, Blenden und Objektive, bevor du kaufst.",
+  },
 };
 
 export const auth = { fr, en, de };

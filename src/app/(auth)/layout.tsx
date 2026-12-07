@@ -1,9 +1,13 @@
+import Link from "next/link";
+import { AuthArt } from "@/components/auth/auth-art";
 import { AppIcon } from "@/components/icons";
-import { SiteFooter } from "@/components/shell/site-footer";
+import { PreferencesBar } from "@/components/preferences-bar";
 import { getT } from "@/i18n/server";
 
-// Pages de connexion : à gauche une « lentille » (anneaux et reflets de
-// revêtement), à droite le formulaire. Sur mobile, seul le formulaire reste.
+// Pages d'authentification : à gauche le formulaire, à droite une photo.
+// La page est figée à la hauteur de la fenêtre : rien ne défile, sauf la
+// colonne du formulaire si la fenêtre est vraiment trop basse. Sur mobile, la
+// photo disparaît et seul le formulaire reste.
 export default async function AuthLayout({
   children,
 }: {
@@ -12,45 +16,38 @@ export default async function AuthLayout({
   const t = await getT();
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-      <aside
-        aria-hidden="true"
-        className="stage-bg relative hidden flex-col justify-between overflow-hidden p-10 text-stage-fg lg:flex"
-      >
-        <span className="flex items-center gap-2 text-lg font-semibold">
-          <span style={{ color: "var(--coat-a)" }}>
-            <AppIcon name="logo" size={26} />
-          </span>
-          {t("common.appName")}
-        </span>
+    <div className="grid h-dvh overflow-hidden bg-auth-bg text-auth-fg lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+      <div className="flex min-h-0 flex-col">
+        <header className="flex items-center justify-between gap-4 px-6 pt-5 sm:px-10 lg:px-14">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-lg font-semibold tracking-tight outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-auth-accent"
+          >
+            <AppIcon name="logo" size={24} />
+            {t("common.appName")}
+          </Link>
+          <PreferencesBar />
+        </header>
 
-        <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(34rem,90%)] -translate-x-1/2 -translate-y-1/2">
-          {[100, 80, 60, 40, 22].map((size, i) => (
-            <span
-              key={size}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-stage-line"
-              style={{
-                width: `${size}%`,
-                height: `${size}%`,
-                background:
-                  i === 3
-                    ? "radial-gradient(circle at 30% 28%, color-mix(in oklch, var(--coat-a) 40%, transparent), transparent 55%), radial-gradient(circle at 72% 74%, color-mix(in oklch, var(--coat-b) 38%, transparent), transparent 55%)"
-                    : undefined,
-              }}
-            />
-          ))}
-          <span className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stage-fg/80" />
-        </div>
+        {/* m-auto : centré quand il y a de la place, défilant sans rien couper sinon */}
+        <main
+          id="main-content"
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 sm:px-10 lg:px-14"
+        >
+          <div className="m-auto w-full max-w-md py-8">{children}</div>
+        </main>
 
-        <p className="relative max-w-xs text-2xl font-semibold leading-snug">
-          {t("simulator.intro")}
-        </p>
-      </aside>
-
-      <div className="flex flex-col">
-        <div className="flex flex-1 flex-col">{children}</div>
-        <SiteFooter />
+        <footer className="flex flex-wrap justify-center gap-x-5 gap-y-1 px-6 pb-5 pt-2 text-xs text-auth-muted">
+          <Link href="/legal/privacy" className="underline underline-offset-4">
+            {t("legal.footerPrivacy")}
+          </Link>
+          <Link href="/legal/notice" className="underline underline-offset-4">
+            {t("legal.footerNotice")}
+          </Link>
+        </footer>
       </div>
+
+      <AuthArt />
     </div>
   );
 }

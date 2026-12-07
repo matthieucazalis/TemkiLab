@@ -34,7 +34,7 @@ export function SceneStrip({
       <div className="mb-1.5 text-xs font-medium text-stage-muted">
         {t("simulator.stage.scenes")}
       </div>
-      <div className="overflow-x-auto rounded-md bg-black/40 [scrollbar-width:none]">
+      <div className="overflow-x-auto rounded-md bg-stage-fg/10 [scrollbar-width:none]">
         <div className="film-holes h-3.5 min-w-max" aria-hidden="true" />
         <ul className="flex min-w-max gap-1.5 px-2 py-1">
           {TILES.map(({ id, key, ready }) => {
@@ -57,7 +57,7 @@ export function SceneStrip({
                 >
                   {scene && <SceneThumb scene={scene} idPrefix={`${uid}-${id}`} />}
                   {/* Pastille sombre : le nom reste lisible sur la vignette */}
-                  <span className="relative w-fit rounded-sm bg-black/55 px-1 font-medium">
+                  <span className="relative w-fit rounded-sm bg-black/55 px-1 font-medium text-white">
                     {t(`simulator.stage.${key}`)}
                   </span>
                   {!ready && (

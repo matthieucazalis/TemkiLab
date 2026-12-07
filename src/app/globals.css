@@ -78,61 +78,67 @@
   --color-auth-accent: var(--auth-accent);
   --color-auth-accent-fg: var(--auth-accent-fg);
   --color-auth-art-fg: var(--auth-art-fg);
+  --color-auth-panel: var(--auth-panel);
+  --color-auth-panel-fg: var(--auth-panel-fg);
 }
 
 :root {
-  /* Thème clair : « table lumineuse » – papier chaud, encre bleutée */
-  --background: oklch(0.968 0.006 85);
-  --foreground: oklch(0.2 0.02 255);
-  --card: oklch(0.99 0.004 85);
-  --card-foreground: oklch(0.2 0.02 255);
-  --popover: oklch(0.99 0.004 85);
-  --popover-foreground: oklch(0.2 0.02 255);
-  --primary: oklch(0.22 0.02 255);
-  --primary-foreground: oklch(0.975 0.006 85);
-  --secondary: oklch(0.94 0.008 85);
-  --secondary-foreground: oklch(0.22 0.02 255);
-  --muted: oklch(0.94 0.008 85);
-  --muted-foreground: oklch(0.5 0.02 255);
-  --accent: oklch(0.93 0.01 85);
-  --accent-foreground: oklch(0.22 0.02 255);
+  /* Thème clair : crème du ciel à contre-jour, encre bleu nuit, bleu du
+     crépuscule pour les actions. Les mêmes jetons servent partout (vitrine,
+     authentification, application) : tout suit le thème. Contrastes vérifiés :
+     texte 14,8:1, texte secondaire 5,5:1, bouton 9,6:1, bordure des champs
+     3,4:1 (minimum demandé : 4,5:1 / 3:1). */
+  --background: oklch(0.972 0.01 100);
+  --foreground: oklch(0.25 0.04 255);
+  --card: oklch(0.995 0.004 100);
+  --card-foreground: oklch(0.25 0.04 255);
+  --popover: oklch(0.995 0.004 100);
+  --popover-foreground: oklch(0.25 0.04 255);
+  --primary: oklch(0.38 0.075 250);
+  --primary-foreground: oklch(0.985 0.008 100);
+  --secondary: oklch(0.945 0.012 100);
+  --secondary-foreground: oklch(0.25 0.04 255);
+  --muted: oklch(0.945 0.012 100);
+  --muted-foreground: oklch(0.5 0.03 255);
+  --accent: oklch(0.935 0.014 100);
+  --accent-foreground: oklch(0.25 0.04 255);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.88 0.01 85);
-  --input: oklch(0.88 0.01 85);
-  --ring: oklch(0.62 0.17 335);
+  --border: oklch(0.89 0.012 95);
+  --input: oklch(0.62 0.03 255);
+  --ring: oklch(0.55 0.1 250);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.5rem;
-  --sidebar: oklch(0.2 0.02 255);
-  --sidebar-foreground: oklch(0.95 0.008 85);
-  --sidebar-primary: oklch(0.72 0.19 335);
-  --sidebar-primary-foreground: oklch(0.15 0.02 255);
-  --sidebar-accent: oklch(0.28 0.02 255);
-  --sidebar-accent-foreground: oklch(0.97 0.006 85);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.72 0.19 335);
 
-  /* Revêtement de lentille : les deux reflets (magenta / vert-cyan) qu'on
-     voit sur une vitre d'objectif. Utilisés avec parcimonie : cadre actif,
-     point de mise au point, focale. */
-  --coat-a: oklch(0.7 0.2 340);
-  --coat-b: oklch(0.82 0.14 185);
+  /* Barre latérale : une carte claire qui flotte sur le fond crème. */
+  --sidebar: oklch(0.995 0.004 100);
+  --sidebar-foreground: oklch(0.25 0.04 255);
+  --sidebar-primary: oklch(0.38 0.075 250);
+  --sidebar-primary-foreground: oklch(0.985 0.008 100);
+  --sidebar-accent: oklch(0.94 0.014 100);
+  --sidebar-accent-foreground: oklch(0.25 0.04 255);
+  --sidebar-border: oklch(0 0 0 / 8%);
+  --sidebar-ring: oklch(0.55 0.1 250);
+
+  /* Revêtement de lentille : les deux reflets d'une vitre d'objectif, pris
+     dans les photos : or du ciel à contre-jour et bleu du crépuscule.
+     Utilisés avec parcimonie : cadre actif, point de mise au point, focale. */
+  --coat-a: oklch(0.74 0.13 78);
+  --coat-b: oklch(0.55 0.12 250);
   --coat: linear-gradient(135deg, var(--coat-a), var(--coat-b));
 
-  /* La scène (viseur) reste sombre dans les deux thèmes. */
-  --stage: oklch(0.15 0.012 255);
-  --stage-2: oklch(0.2 0.014 255);
-  --stage-fg: oklch(0.96 0.006 85);
-  --stage-muted: oklch(0.7 0.015 255);
-  --stage-line: oklch(1 0 0 / 14%);
+  /* La scène (viseur) : un plateau un peu plus sombre que la page, avec un
+     papier blanc pour le cadre. Elle suit le thème comme le reste. */
+  --stage: oklch(0.94 0.012 100);
+  --stage-2: oklch(0.995 0.004 100);
+  --stage-fg: oklch(0.25 0.04 255);
+  --stage-muted: oklch(0.5 0.03 255);
+  --stage-line: oklch(0 0 0 / 11%);
 
-  /* Pages d'accueil et d'authentification : tons des photos. Crème du ciel
-     à contre-jour, bleu du crépuscule, encre presque noire. Contrastes
-     vérifiés : texte 14,8:1, texte secondaire 5,5:1, bouton 9,6:1, bordure
-     des champs 3,4:1 (minimum demandé : 4,5:1 / 3:1). */
+  /* Vitrine et authentification : mêmes teintes, noms propres à ces pages. */
   --auth-bg: oklch(0.972 0.01 100);
   --auth-surface: oklch(0.995 0.004 100);
   --auth-fg: oklch(0.25 0.04 255);
@@ -141,41 +147,53 @@
   --auth-field: oklch(0.62 0.03 255);
   --auth-accent: oklch(0.38 0.075 250);
   --auth-accent-fg: oklch(0.985 0.008 100);
+  --auth-panel: oklch(0.38 0.075 250); /* grand bandeau de la vitrine */
+  --auth-panel-fg: oklch(0.985 0.008 100);
   --auth-art-fg: #fffdf0; /* texte sur les photos, identique dans les deux thèmes */
 }
 
 .dark {
-  --background: oklch(0.17 0.012 255);
-  --foreground: oklch(0.95 0.008 85);
-  --card: oklch(0.21 0.014 255);
-  --card-foreground: oklch(0.95 0.008 85);
-  --popover: oklch(0.21 0.014 255);
-  --popover-foreground: oklch(0.95 0.008 85);
-  --primary: oklch(0.95 0.008 85);
-  --primary-foreground: oklch(0.18 0.014 255);
-  --secondary: oklch(0.27 0.016 255);
-  --secondary-foreground: oklch(0.95 0.008 85);
-  --muted: oklch(0.25 0.015 255);
-  --muted-foreground: oklch(0.7 0.015 255);
-  --accent: oklch(0.28 0.016 255);
-  --accent-foreground: oklch(0.95 0.008 85);
+  --background: oklch(0.2 0.035 255);
+  --foreground: oklch(0.95 0.01 100);
+  --card: oklch(0.25 0.04 255);
+  --card-foreground: oklch(0.95 0.01 100);
+  --popover: oklch(0.25 0.04 255);
+  --popover-foreground: oklch(0.95 0.01 100);
+  --primary: oklch(0.95 0.015 100);
+  --primary-foreground: oklch(0.25 0.05 255);
+  --secondary: oklch(0.3 0.04 255);
+  --secondary-foreground: oklch(0.95 0.01 100);
+  --muted: oklch(0.28 0.04 255);
+  --muted-foreground: oklch(0.74 0.02 255);
+  --accent: oklch(0.31 0.04 255);
+  --accent-foreground: oklch(0.95 0.01 100);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.72 0.19 340);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(0.62 0.03 255);
+  --ring: oklch(0.75 0.09 250);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.13 0.012 255);
-  --sidebar-foreground: oklch(0.95 0.008 85);
-  --sidebar-primary: oklch(0.72 0.19 335);
-  --sidebar-primary-foreground: oklch(0.15 0.02 255);
-  --sidebar-accent: oklch(0.24 0.016 255);
-  --sidebar-accent-foreground: oklch(0.97 0.006 85);
+
+  --sidebar: oklch(0.16 0.03 255);
+  --sidebar-foreground: oklch(0.95 0.01 100);
+  --sidebar-primary: oklch(0.95 0.015 100);
+  --sidebar-primary-foreground: oklch(0.25 0.05 255);
+  --sidebar-accent: oklch(0.27 0.04 255);
+  --sidebar-accent-foreground: oklch(0.95 0.01 100);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.72 0.19 340);
+  --sidebar-ring: oklch(0.75 0.09 250);
+
+  --coat-a: oklch(0.82 0.11 85);
+  --coat-b: oklch(0.72 0.1 250);
+
+  --stage: oklch(0.15 0.03 255);
+  --stage-2: oklch(0.22 0.035 255);
+  --stage-fg: oklch(0.95 0.01 100);
+  --stage-muted: oklch(0.72 0.02 255);
+  --stage-line: oklch(1 0 0 / 14%);
 
   --auth-bg: oklch(0.2 0.035 255);
   --auth-surface: oklch(0.25 0.04 255);
@@ -185,6 +203,8 @@
   --auth-field: oklch(0.62 0.03 255);
   --auth-accent: oklch(0.95 0.015 100);
   --auth-accent-fg: oklch(0.25 0.05 255);
+  --auth-panel: oklch(0.3 0.07 250);
+  --auth-panel-fg: oklch(0.95 0.015 100);
 }
 
 @layer base {
@@ -225,7 +245,7 @@
   background:
     radial-gradient(
       120% 80% at 50% 38%,
-      oklch(0.24 0.02 270) 0%,
+      color-mix(in oklch, var(--stage-fg) 7%, transparent) 0%,
       transparent 62%
     ),
     var(--stage);

@@ -65,14 +65,14 @@ export function PresetTile({ preset }: { preset: PresetTileData }) {
 
   return (
     <li className="space-y-2 rounded-md bg-stage-2 p-2 text-stage-fg">
-      <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-black/40">
+      <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-stage-fg/10">
         {scene && <SceneThumb scene={scene} idPrefix={`tile-${preset.id}`} />}
-        <span className="absolute bottom-1.5 left-1.5 rounded-sm bg-black/55 px-1 text-[0.7rem] font-medium">
+        <span className="absolute bottom-1.5 left-1.5 rounded-sm bg-black/55 px-1 text-[0.7rem] font-medium text-white">
           {t(SCENE_KEYS[sceneId])}
         </span>
         {preset.isFavorite && (
           <span
-            className="absolute right-1.5 top-1.5 rounded-sm bg-black/55 px-1 text-[0.7rem]"
+            className="absolute right-1.5 top-1.5 rounded-sm bg-black/55 px-1 text-[0.7rem] text-white"
             aria-label={t("setups.tile.favorite")}
           >
             ★

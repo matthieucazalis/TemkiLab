@@ -18,7 +18,7 @@ const fr = {
     "Un catalogue d'objectifs et des profils de capteur pour appliquer les vraies contraintes.",
   f4Title: "Tes setups",
   f4Text:
-    "Bientôt : enregistre tes combinaisons préférées et retrouve-les dans ton espace.",
+    "Enregistre tes combinaisons préférées et retrouve-les dans ton espace.",
   finalTitle: "Prêt à cadrer ?",
   finalText: "Crée un compte gratuitement et lance le simulateur.",
 };
@@ -41,7 +41,7 @@ const en: DeepStrings<typeof fr> = {
     "A lens catalogue and sensor profiles to apply real-world constraints.",
   f4Title: "Your setups",
   f4Text:
-    "Coming soon: save your favourite combinations and find them in your space.",
+    "Save your favourite combinations and find them in your space.",
   finalTitle: "Ready to frame?",
   finalText: "Create a free account and start the simulator.",
 };
@@ -64,7 +64,7 @@ const de: DeepStrings<typeof fr> = {
     "Ein Objektivkatalog und Sensorprofile, um echte Vorgaben anzuwenden.",
   f4Title: "Deine Setups",
   f4Text:
-    "Bald: Speichere deine liebsten Kombinationen und finde sie in deinem Bereich wieder.",
+    "Speichere deine liebsten Kombinationen und finde sie in deinem Bereich wieder.",
   finalTitle: "Bereit für den Bildausschnitt?",
   finalText: "Erstelle ein kostenloses Konto und starte den Simulator.",
 };

@@ -8,7 +8,6 @@ import { LOCALES, LOCALE_NAMES, type Locale, type Theme } from "@/i18n/config";
 import { AppIcon } from "@/components/icons";
 import { applyTheme } from "@/components/theme-sync";
 
-// Raccourcis langue et thème, disponibles partout (y compris avant connexion)
 export function PreferencesBar() {
   const router = useRouter();
   const theme = useTheme();
@@ -22,8 +21,6 @@ export function PreferencesBar() {
       router.refresh();
     });
 
-  // En mode « système », on lit le réglage de l'appareil après l'affichage
-  // (pas côté serveur) pour que l'icône reste cohérente avec l'écran.
   const [systemDark, setSystemDark] = useState(false);
   useEffect(() => {
     if (theme !== "system") return;

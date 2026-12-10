@@ -61,7 +61,6 @@ test.describe("préférences : langue et thème", () => {
     await expect(page.locator("html")).toHaveClass(/dark/);
     await expect(page.getByText("Einstellungen gespeichert.")).toBeVisible();
 
-    // autre navigateur, sans cookie de préférence
     const other = await browser.newContext({ locale: "fr-FR" });
     const page2 = await other.newPage();
     await loginAndWait(page2, email, PASSWORD);
@@ -78,8 +77,15 @@ test.describe("préférences : langue et thème", () => {
 
     const picker = page.locator("#quick-locale");
     await picker.selectOption("en");
-    await expect(page.getByText("Sign in to TemkiLab")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Sign in to TemkiLab" }),
+    ).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
     await picker.selectOption("de");
-    await expect(page.getByText("Anmeldung bei TemkiLab")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Anmeldung bei TemkiLab" }),
+    ).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
   });
 });

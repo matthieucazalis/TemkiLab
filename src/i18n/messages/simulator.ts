@@ -64,7 +64,7 @@ const fr = {
   },
   focus: {
     title: "Mise au point",
-    hint: "Clique sur l'image pour choisir le point net.",
+    hint: "Clique sur l'image pour choisir le point net : le zoom se fait sur ce point.",
     near: "Premier plan",
     subject: "Sujet",
     far: "Arrière-plan",
@@ -161,7 +161,7 @@ const en: DeepStrings<typeof fr> = {
   },
   focus: {
     title: "Focus",
-    hint: "Click the image to choose the sharp point.",
+    hint: "Click the image to choose the sharp point: zooming centres on it.",
     near: "Foreground",
     subject: "Subject",
     far: "Background",
@@ -259,7 +259,7 @@ const de: DeepStrings<typeof fr> = {
   },
   focus: {
     title: "Fokus",
-    hint: "Klicke auf das Bild, um den scharfen Punkt zu wählen.",
+    hint: "Klicke auf das Bild, um den scharfen Punkt zu wählen: Der Zoom richtet sich darauf aus.",
     near: "Vordergrund",
     subject: "Motiv",
     far: "Hintergrund",

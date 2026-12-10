@@ -18,7 +18,6 @@ export default async function LoginPage({
   }>;
 }) {
   const { registered, deleted, reset, callbackUrl } = await searchParams;
-  // valeur déjà nettoyée côté serveur ; elle est revérifiée à la connexion
   const safe = callbackUrl ? safeCallbackPath(callbackUrl, "") : "";
 
   return (

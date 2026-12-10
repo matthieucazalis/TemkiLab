@@ -15,7 +15,6 @@ export async function generateMetadata() {
   return { title: t("setups.title") };
 }
 
-// Planche-contact des setups enregistrés depuis le simulateur.
 export default async function SetupsPage() {
   const user = await requireUser();
   const [t, presets] = await Promise.all([getT(), listPresets(user.id)]);

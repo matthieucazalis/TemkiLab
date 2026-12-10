@@ -73,8 +73,15 @@ export function SimulatorApp({
   const scene = findScene(sim.sceneId);
   let render: SceneRender | null = null;
   if (scene) {
-    const region = visibleRegion(scene.width, scene.height, aspect, zoom);
     const focusPoint = sim.focusPoint ?? scene.focusTargets.subject;
+    // Le zoom se fait sur le point de mise au point, pas seulement au centre.
+    const region = visibleRegion(
+      scene.width,
+      scene.height,
+      aspect,
+      zoom,
+      focusPoint,
+    );
     const focusDepth = focusDepthOf(scene, focusPoint);
     render = {
       scene,

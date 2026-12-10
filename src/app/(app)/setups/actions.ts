@@ -21,8 +21,6 @@ import {
 
 export type PresetResult = { error?: string; success?: string; id?: string };
 
-// Enregistre l'état courant du simulateur. `input` vient du navigateur : il est
-// entièrement revalidé ici.
 export async function savePresetAction(input: unknown): Promise<PresetResult> {
   const [user, t] = await Promise.all([requireUser(), getT()]);
   const parsed = savePresetSchema.safeParse(input);
@@ -34,7 +32,9 @@ export async function savePresetAction(input: unknown): Promise<PresetResult> {
     return { success: t("setups.saved"), id: preset.id };
   } catch (e) {
     if (e instanceof PresetLimitError)
-      return { error: t("setups.limitReached", { count: PRESET_LIMITS.perUser }) };
+      return {
+        error: t("setups.limitReached", { count: PRESET_LIMITS.perUser }),
+      };
     throw e;
   }
 }
@@ -50,7 +50,8 @@ export async function renamePresetAction(
   try {
     await renamePreset(user.id, parsed.data.id, parsed.data.name);
   } catch (e) {
-    if (e instanceof PresetNotFoundError) return { error: t("setups.notFound") };
+    if (e instanceof PresetNotFoundError)
+      return { error: t("setups.notFound") };
     throw e;
   }
   revalidatePath("/setups");
@@ -68,7 +69,8 @@ export async function togglePresetFavoriteAction(
   try {
     await setPresetFavorite(user.id, parsed.data, isFavorite === true);
   } catch (e) {
-    if (e instanceof PresetNotFoundError) return { error: t("setups.notFound") };
+    if (e instanceof PresetNotFoundError)
+      return { error: t("setups.notFound") };
     throw e;
   }
   revalidatePath("/setups");
@@ -83,7 +85,8 @@ export async function deletePresetAction(id: string): Promise<PresetResult> {
   try {
     await deletePreset(user.id, parsed.data);
   } catch (e) {
-    if (e instanceof PresetNotFoundError) return { error: t("setups.notFound") };
+    if (e instanceof PresetNotFoundError)
+      return { error: t("setups.notFound") };
     throw e;
   }
   revalidatePath("/setups");

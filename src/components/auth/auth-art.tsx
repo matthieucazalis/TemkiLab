@@ -42,7 +42,7 @@ export function AuthArt() {
         style={{ background: SCRIM_DARK_PHOTO }}
       />
       <div className="absolute inset-x-0 bottom-0 p-8 xl:p-12">
-        <p className="max-w-[16ch] font-display text-[clamp(2.25rem,4.6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight text-auth-art-fg text-balance">
+        <p className="max-w-[16ch] font-display text-[clamp(2rem,4vw,3.75rem)] font-normal uppercase leading-[1.04] tracking-[0.02em] [word-spacing:0.15em] text-auth-art-fg text-balance">
           {t(texts.headline)}
         </p>
         <p className="mt-5 max-w-sm text-base leading-relaxed text-auth-art-fg/90">

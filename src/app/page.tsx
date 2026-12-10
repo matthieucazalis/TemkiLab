@@ -14,8 +14,6 @@ export async function generateMetadata() {
   return { title: `${t("common.appName")} – ${t("landing.tagline")}` };
 }
 
-// « / » : page vitrine pour un visiteur, simulateur (accueil de l'app)
-// pour un utilisateur connecté.
 export default async function Home({
   searchParams,
 }: {
@@ -29,7 +27,6 @@ export default async function Home({
   const [profiles, lenses, preset] = await Promise.all([
     listCameraProfiles(),
     listLenses(),
-    // « /?preset=... » rouvre un setup ; getPreset ne renvoie que les siens
     presetId ? getPreset(user.id, presetId) : null,
   ]);
   const initialSession = preset
@@ -40,7 +37,6 @@ export default async function Home({
     <AppShell>
       <main id="main-content">
         <SimulatorApp
-          // la clé remet l'état à zéro quand on passe d'un setup à un autre
           key={preset?.id ?? "new"}
           profiles={profiles}
           lenses={lenses}

@@ -6,13 +6,16 @@ import { depthAt, type Point, type Scene } from "./scenes";
 export type Region = { x: number; y: number; w: number; h: number };
 
 // Zone de la scène que le cadre laisse voir. À ×1, c'est la plus grande zone
-// qui a le ratio du cadre et tient dans la scène ; le zoom la réduit autour
-// du centre.
+// qui a le ratio du cadre et tient dans la scène ; le zoom la réduit.
+// `center` (coordonnées 0..1 de la scène) est le point sur lequel on cadre :
+// la zone se centre dessus, sans jamais sortir de la scène. Sans lui, on cadre
+// au centre. Un point près d'un bord donne donc une zone collée à ce bord.
 export function visibleRegion(
   sceneWidth: number,
   sceneHeight: number,
   aspect: number,
   zoom: number,
+  center: Point = { x: 0.5, y: 0.5 },
 ): Region {
   if (![sceneWidth, sceneHeight, aspect, zoom].every((v) => Number.isFinite(v) && v > 0)) {
     throw new RangeError("visibleRegion attend des nombres strictement positifs");
@@ -28,7 +31,13 @@ export function visibleRegion(
   }
   w /= zoom;
   h /= zoom;
-  return { x: (sceneWidth - w) / 2, y: (sceneHeight - h) / 2, w, h };
+  const clamp = (value: number, max: number) => Math.min(max, Math.max(0, value));
+  return {
+    x: clamp(center.x * sceneWidth - w / 2, sceneWidth - w),
+    y: clamp(center.y * sceneHeight - h / 2, sceneHeight - h),
+    w,
+    h,
+  };
 }
 
 // Constante de réglage (pédagogique, pas physique) : transforme l'intensité

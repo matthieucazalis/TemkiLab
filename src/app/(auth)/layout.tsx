@@ -4,10 +4,6 @@ import { AppIcon } from "@/components/icons";
 import { PreferencesBar } from "@/components/preferences-bar";
 import { getT } from "@/i18n/server";
 
-// Pages d'authentification : à gauche le formulaire, à droite une photo.
-// La page est figée à la hauteur de la fenêtre : rien ne défile, sauf la
-// colonne du formulaire si la fenêtre est vraiment trop basse. Sur mobile, la
-// photo disparaît et seul le formulaire reste.
 export default async function AuthLayout({
   children,
 }: {

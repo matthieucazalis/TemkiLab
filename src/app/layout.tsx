@@ -8,6 +8,13 @@ import { SYSTEM_THEME_SCRIPT, ThemeSync } from "@/components/theme-sync";
 import { I18nProvider } from "@/i18n/client";
 import { getPreferences, getT } from "@/i18n/server";
 import "./globals.css";
+import { Anton_SC } from "next/font/google";
+
+const antonSc = Anton_SC({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-anton-sc",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -43,12 +50,10 @@ export default async function RootLayout({
   const t = await getT();
 
   return (
-    // suppressHydrationWarning : en mode « système », un script modifie la
-    // classe de <html> avant l'hydratation.
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable}${theme === "dark" ? " dark" : ""}`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${antonSc.variable}${theme === "dark" ? " dark" : ""}`}
       style={theme === "dark" ? { colorScheme: "dark" } : undefined}
     >
       <body className="antialiased">

@@ -3,8 +3,8 @@ import { LensType, SensorType } from "@/generated/prisma/enums";
 import { hasForbiddenChars } from "@/lib/validators/text";
 
 export const LENS_SEARCH_LIMITS = {
-  focal: { min: 1, max: 2000 }, // mm, comme le simulateur
-  price: { min: 0, max: 100_000 }, // €
+  focal: { min: 1, max: 2000 }, // mm
+  price: { min: 0, max: 100_000 }, // euros
   pageSize: { default: 12, max: 50 },
 } as const;
 

@@ -124,7 +124,7 @@ describe("partage de setups entre comptes", () => {
     expect(copy.name).toBe("Portrait 85");
     expect((await listPresets(friend.id)).map((p) => p.id)).toContain(copy.id);
 
-    // sa copie est à lui : la supprimer ne change rien pour l'original
+    // la copie est indépendante
     await deletePreset(friend.id, copy.id);
     expect((await listPresets(owner.id)).map((p) => p.id)).toContain(preset.id);
   });
@@ -160,7 +160,7 @@ describe("partage de setups entre comptes", () => {
     await expect(sharePreset(owner.id, preset.id, extra.email)).rejects.toThrow(
       ShareLimitError,
     );
-    // même réponse pour un email inconnu : la limite ne trahit rien
+    // même réponse pour un email inconnu
     await expect(
       sharePreset(owner.id, preset.id, "inconnu@test.local"),
     ).rejects.toThrow(ShareLimitError);

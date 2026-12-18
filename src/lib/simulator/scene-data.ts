@@ -1,7 +1,4 @@
-// Les scènes dessinées. Les coordonnées vont de 0 à 1200 (largeur) et de 0 à 800
-// (hauteur) ; les formes de fond dépassent volontairement du dessin pour que
-// le flou ne laisse pas de bords clairs.
-// Les couches sont rangées du plus loin (profondeur 1) au plus proche (0).
+// scènes dessinées (coordonnées 0 à 1200 x 0 à 800)
 import type { Layer, Scene, Shape } from "./scenes";
 
 const W = 1200;
@@ -32,7 +29,7 @@ const poly = (
 
 const layer = (depth: number, ...shapes: Shape[]): Layer => ({ depth, shapes });
 
-// Un point de la scène, exprimé en unités du dessin, converti en 0..1
+// point en unités du dessin vers 0..1
 const at = (x: number, y: number) => ({ x: x / W, y: y / H });
 
 const landscape: Scene = {
@@ -135,7 +132,7 @@ const portrait: Scene = {
       circle(1080, 100, 42, "#60a5fa", 0.6),
       circle(130, 380, 46, "#60a5fa", 0.55),
       circle(1010, 520, 52, "#fbbf24", 0.5),
-      // Lumières proches du sujet : elles deviennent de gros disques flous
+      // lumières proches : disques flous
       circle(470, 320, 30, "#fbbf24", 0.65),
       circle(745, 300, 36, "#f472b6", 0.6),
       circle(455, 450, 34, "#60a5fa", 0.6),
@@ -209,7 +206,7 @@ const packshot: Scene = {
     layer(
       1,
       rect(-300, -300, 1800, 1100, "#e8e4dc"),
-      // Fenêtre éclairée au fond : une grande tache lumineuse qui se floute
+      // fenêtre lumineuse au fond
       rect(780, 110, 300, 270, "#fdf6e3"),
       rect(925, 110, 10, 270, "#cfc7b6"),
       rect(780, 240, 300, 10, "#cfc7b6"),
@@ -230,7 +227,7 @@ const packshot: Scene = {
     ),
     layer(
       0.3,
-      // Le produit : une bouteille
+      // le produit : une bouteille
       rect(555, 400, 90, 235, "#1e5a8a"),
       poly(
         [
@@ -279,7 +276,7 @@ const sport: Scene = {
       rect(-300, -300, 1800, 1100, "#cfe4f2"),
       rect(-300, 330, 1800, 170, "#8a93a6"),
       rect(-300, 330, 1800, 22, "#6b7488"),
-      // Le public : de petites taches de couleur
+      // le public : taches de couleur
       circle(60, 410, 11, "#e4572e"),
       circle(180, 440, 11, "#f2c14e"),
       circle(290, 400, 11, "#3a86ff"),
@@ -311,7 +308,7 @@ const sport: Scene = {
     ),
     layer(
       0.3,
-      // Le coureur
+      // le coureur
       poly(
         [
           [582, 560],
@@ -387,7 +384,7 @@ const sport: Scene = {
   },
 };
 
-// Tuple : SCENES[0] existe toujours, même avec noUncheckedIndexedAccess.
+// tuple : SCENES[0] existe toujours
 export const SCENES: readonly [Scene, ...Scene[]] = [
   landscape,
   portrait,

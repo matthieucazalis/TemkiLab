@@ -20,8 +20,7 @@ export async function registerUser(input: {
       select: { id: true, email: true, name: true },
     });
   } catch (e) {
-    // deux inscriptions simultanées avec le même email : la contrainte
-    // d'unicité de la base tranche (code Prisma P2002)
+    // doublon d'email tranché par la base
     if ((e as { code?: string }).code === "P2002") throw new EmailTakenError();
     throw e;
   }
@@ -32,7 +31,7 @@ const DUMMY_HASH = bcrypt.hashSync("mot-de-passe-factice", 12);
 export async function verifyCredentials(email: string, password: string) {
   const user = await prisma.user.findUnique({ where: { email } });
   const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
-  // un compte anonymisé (droit à l'effacement) ne peut plus se connecter
+  // compte anonymisé : connexion impossible
   if (!user || !ok || user.deletedAt) return null;
   return { id: user.id, email: user.email, name: user.name };
 }

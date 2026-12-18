@@ -6,16 +6,11 @@ export async function generateMetadata() {
   return { title: t("common.offlineTitle") };
 }
 
-// Cette page est mise en cache par le service worker et affichée SANS réseau :
-// elle ne doit donc dépendre de rien d'extérieur (ni Tailwind, ni JavaScript).
-// Style en ligne, icône en SVG intégré, simple lien pour réessayer.
-// Le thème sombre vient de la classe « dark » de <html> (réglage « sombre »,
-// ou « système » via le petit script du layout, lui aussi en ligne).
+// page hors-ligne : aucune dépendance externe
 const STYLE = `
 html{background:#f5f3e6}
 html.dark{background:#0f1c2c}
 body{margin:0}
-/* lien d'évitement du layout : masqué tant qu'il n'a pas le focus */
 a[href="#main-content"]:not(:focus){
   position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
 }
@@ -49,8 +44,7 @@ export default async function OfflinePage() {
       <AppIcon name="offline" size={48} />
       <h1>{t("common.offlineTitle")}</h1>
       <p>{t("common.offlineText")}</p>
-      {/* Lien classique voulu : une vraie navigation (pas de transition
-          côté client, qui échouerait sans réseau). */}
+      {/* lien classique : vraie navigation, utile hors-ligne */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/">{t("common.retry")}</a>
     </main>

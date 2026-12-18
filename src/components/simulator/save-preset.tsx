@@ -9,8 +9,7 @@ import { Label } from "@/components/ui/label";
 import { useT } from "@/i18n/client";
 import type { SimulatorState } from "@/lib/validators/simulator";
 
-// « Enregistrer ce setup » : envoie l'état courant, le boîtier et l'objectif
-// au serveur, qui revalide tout avant de l'écrire en base.
+// enregistrement du setup courant
 export function SavePreset({
   sim,
   lensId,

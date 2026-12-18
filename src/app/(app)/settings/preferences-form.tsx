@@ -133,7 +133,7 @@ export function PreferencesForm(initial: {
                 label={t(THEME_KEYS[th])}
                 onChange={() => {
                   setTheme(th);
-                  applyTheme(th); // effet immédiat, sans attendre le serveur
+                  applyTheme(th); // effet immédiat, avant la réponse du serveur
                   save({ theme: th });
                 }}
               />

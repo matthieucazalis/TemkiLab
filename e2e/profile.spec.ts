@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { PASSWORD, login, signUpAndLogin } from "./helpers";
 
-// PNG 1×1 valide
+// PNG 1x1 valide
 const PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
   "base64",
@@ -24,7 +24,7 @@ test.describe("profil", () => {
       page.getByRole("img", { name: "Photo de profil" }),
     ).toBeVisible();
 
-    // la photo est aussi affichée dans la barre du haut après rechargement
+    // photo visible dans la barre après rechargement
     await page.reload();
     await expect(
       page.getByRole("img", { name: "Photo de profil" }),

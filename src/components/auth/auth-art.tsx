@@ -4,8 +4,7 @@ import { usePathname } from "next/navigation";
 import { ThemedPhoto } from "@/components/auth/themed-photo";
 import { useT } from "@/i18n/client";
 
-// Le panneau photo des pages d'authentification
-
+// panneau photo des pages d'authentification
 const SCRIM_LIGHT_PHOTO =
   "linear-gradient(to top, rgb(6 8 5 / 0.8) 0%, rgb(6 8 5 / 0.62) 30%, rgb(6 8 5 / 0.42) 40%, rgb(6 8 5 / 0.22) 50%, rgb(6 8 5 / 0.08) 58%, rgb(6 8 5 / 0) 66%)";
 const SCRIM_DARK_PHOTO =

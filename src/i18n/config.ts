@@ -23,7 +23,7 @@ export const DEFAULT_THEME: Theme = "light";
 export const THEME_COOKIE = "theme";
 export const HAPTICS_COOKIE = "haptics";
 
-// Les préférences durent un an
+// préférences conservées un an
 export const PREFERENCE_MAX_AGE = 60 * 60 * 24 * 365;
 
 export function isLocale(value: unknown): value is Locale {

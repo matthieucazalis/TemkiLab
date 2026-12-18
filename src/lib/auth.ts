@@ -27,7 +27,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const user = await verifyCredentials(email, password);
         if (!user) {
           await registerLoginFailure(email, ip);
-          maybePurge(); // ménage opportuniste des données expirées
+          maybePurge(); // nettoyage des données expirées
           return null;
         }
 

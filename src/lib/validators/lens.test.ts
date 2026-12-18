@@ -30,7 +30,7 @@ describe("parseLensSearch", () => {
     expect(search.page).toBe(3);
   });
 
-  it("traite un champ vide comme « pas de filtre »", () => {
+  it("traite un champ vide comme 'pas de filtre'", () => {
     const search = parsed({ brand: "", focalFrom: "", priceMax: "", sort: "" });
     expect(search.brand).toBeUndefined();
     expect(search.focalFrom).toBeUndefined();

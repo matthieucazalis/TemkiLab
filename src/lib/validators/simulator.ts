@@ -1,15 +1,13 @@
 import { z } from "zod";
 
-// état du sim
-// champ state du preset / futures routes API et messages entre pc et mobile
-
+// état du simulateur (preset, API, mobile)
 export const SIMULATOR_LIMITS = {
   focal: { min: 1, max: 2000 }, // mm réels
   aperture: { min: 0.7, max: 64 }, // f/
   tilt: { min: -45, max: 45 }, // degrés
 } as const;
 
-// z.strictObject refuse les champs inconnus
+// strictObject : refuse les champs inconnus
 export const simulatorStateSchema = z.strictObject({
   version: z.literal(1),
   mode: z.enum(["GENERAL", "PROFILE"]),

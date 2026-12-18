@@ -5,9 +5,9 @@ const fr = {
   intro:
     "Règle la focale, l'ouverture et le ratio pour voir comment le cadrage change.",
   emptyCatalog:
-    "Le catalogue de boîtiers et d'objectifs est vide. Lance « npm run db:seed » pour le remplir.",
+    "Le catalogue de boîtiers et d'objectifs est vide. Lance 'npm run db:seed' pour le remplir.",
   preview: {
-    label: "Aperçu du cadrage : zoom ×{zoom}, ratio {ratio}",
+    label: "Aperçu du cadrage : zoom x{zoom}, ratio {ratio}",
     note: "Rendu de test : des lignes de repère, sans photo pour l'instant.",
     noteScene:
       "Scène illustrée : le flou dépend de la focale, de l'ouverture et de la distance au point net.",
@@ -23,8 +23,8 @@ const fr = {
   camera: {
     label: "Boîtier",
     placeholder: "Choisir un boîtier",
-    info: "{sensor}, recadrage ×{crop}, stabilisation {stops} IL",
-    infoNoStab: "{sensor}, recadrage ×{crop}, sans stabilisation",
+    info: "{sensor}, recadrage x{crop}, stabilisation {stops} IL",
+    infoNoStab: "{sensor}, recadrage x{crop}, sans stabilisation",
     chooseHint: "Choisis un boîtier pour appliquer ses limites.",
   },
   lens: {
@@ -33,10 +33,14 @@ const fr = {
   },
   focal: {
     label: "Focale",
+    decrease: "Diminuer la focale",
+    increase: "Augmenter la focale",
     locked: "Focale fixe : elle ne se règle pas.",
   },
   aperture: {
     label: "Ouverture",
+    wider: "Ouverture plus grande",
+    narrower: "Ouverture plus petite",
     limit: "Ouverture maximale de l'objectif : f/{value}",
   },
   ratio: {
@@ -107,9 +111,9 @@ const en: DeepStrings<typeof fr> = {
   intro:
     "Adjust focal length, aperture and ratio to see how the framing changes.",
   emptyCatalog:
-    "The camera and lens catalogue is empty. Run “npm run db:seed” to fill it.",
+    "The camera and lens catalogue is empty. Run 'npm run db:seed' to fill it.",
   preview: {
-    label: "Framing preview: zoom ×{zoom}, ratio {ratio}",
+    label: "Framing preview: zoom x{zoom}, ratio {ratio}",
     note: "Test render: guide lines only, no photo yet.",
     noteScene:
       "Illustrated scene: the blur depends on focal length, aperture and distance from the focus point.",
@@ -124,8 +128,8 @@ const en: DeepStrings<typeof fr> = {
   camera: {
     label: "Camera",
     placeholder: "Choose a camera",
-    info: "{sensor}, crop factor ×{crop}, {stops} stops of stabilisation",
-    infoNoStab: "{sensor}, crop factor ×{crop}, no stabilisation",
+    info: "{sensor}, crop factor x{crop}, {stops} stops of stabilisation",
+    infoNoStab: "{sensor}, crop factor x{crop}, no stabilisation",
     chooseHint: "Choose a camera to apply its limits.",
   },
   lens: {
@@ -134,10 +138,14 @@ const en: DeepStrings<typeof fr> = {
   },
   focal: {
     label: "Focal length",
+    decrease: "Decrease focal length",
+    increase: "Increase focal length",
     locked: "Prime lens: the focal length cannot be changed.",
   },
   aperture: {
     label: "Aperture",
+    wider: "Wider aperture",
+    narrower: "Narrower aperture",
     limit: "Widest aperture of the lens: f/{value}",
   },
   ratio: {
@@ -208,9 +216,9 @@ const de: DeepStrings<typeof fr> = {
   intro:
     "Stelle Brennweite, Blende und Seitenverhältnis ein und sieh, wie sich der Bildausschnitt ändert.",
   emptyCatalog:
-    "Der Katalog mit Kameras und Objektiven ist leer. Führe „npm run db:seed“ aus, um ihn zu füllen.",
+    "Der Katalog mit Kameras und Objektiven ist leer. Führe 'npm run db:seed' aus, um ihn zu füllen.",
   preview: {
-    label: "Vorschau des Bildausschnitts: Zoom ×{zoom}, Verhältnis {ratio}",
+    label: "Vorschau des Bildausschnitts: Zoom x{zoom}, Verhältnis {ratio}",
     note: "Testdarstellung: nur Hilfslinien, noch kein Foto.",
     noteScene:
       "Illustrierte Szene: Die Unschärfe hängt von Brennweite, Blende und Abstand zum Fokuspunkt ab.",
@@ -226,8 +234,8 @@ const de: DeepStrings<typeof fr> = {
   camera: {
     label: "Kamera",
     placeholder: "Kamera wählen",
-    info: "{sensor}, Cropfaktor ×{crop}, {stops} Blendenstufen Stabilisierung",
-    infoNoStab: "{sensor}, Cropfaktor ×{crop}, ohne Stabilisierung",
+    info: "{sensor}, Cropfaktor x{crop}, {stops} Blendenstufen Stabilisierung",
+    infoNoStab: "{sensor}, Cropfaktor x{crop}, ohne Stabilisierung",
     chooseHint: "Wähle eine Kamera, um ihre Grenzen anzuwenden.",
   },
   lens: {
@@ -236,10 +244,14 @@ const de: DeepStrings<typeof fr> = {
   },
   focal: {
     label: "Brennweite",
+    decrease: "Brennweite verringern",
+    increase: "Brennweite erhöhen",
     locked: "Festbrennweite: Sie lässt sich nicht verstellen.",
   },
   aperture: {
     label: "Blende",
+    wider: "Größere Blende",
+    narrower: "Kleinere Blende",
     limit: "Größte Blendenöffnung des Objektivs: f/{value}",
   },
   ratio: {

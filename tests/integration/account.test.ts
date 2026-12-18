@@ -57,7 +57,7 @@ describe("compte (RGPD)", () => {
     expect(after.deletedAt).not.toBeNull();
     expect(await prisma.apiToken.count({ where: { userId: user.id } })).toBe(0);
 
-    // plus aucune connexion possible, ni avec l'ancien email, ni avec le mot de passe
+    // plus de connexion possible
     expect(await verifyCredentials(user.email, PASSWORD)).toBeNull();
     expect(await verifyCredentials(after.email, PASSWORD)).toBeNull();
   });

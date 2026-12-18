@@ -13,13 +13,11 @@ export const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 heure
 
 export class InvalidResetTokenError extends Error {}
 
-// Seule l'empreinte du jeton est stockée : une fuite de la base ne permet pas
-// de réinitialiser les mots de passe.
+// seule l'empreinte du jeton est stockée
 export const hashToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");
 
-// Renvoie toujours sans erreur, qu'un compte existe ou non : la réponse ne doit
-// pas révéler quels emails sont inscrits (énumération de comptes).
+// même réponse que le compte existe ou non
 export async function requestPasswordReset(input: {
   email: string;
   ip: string | null;
@@ -79,8 +77,7 @@ export async function resetPassword(token: string, newPassword: string) {
 
   const passwordHash = await bcrypt.hash(newPassword, 12);
   const user = await prisma.$transaction(async (tx) => {
-    // « usedAt: null » dans le where : deux requêtes simultanées avec le même
-    // jeton ne peuvent pas réussir toutes les deux
+    // usedAt: null évite l'usage simultané
     const claimed = await tx.passwordResetToken.updateMany({
       where: { id: row.id, usedAt: null },
       data: { usedAt: new Date() },
@@ -98,6 +95,6 @@ export async function resetPassword(token: string, newPassword: string) {
     return updated;
   });
 
-  // le compte n'est plus verrouillé par d'anciens échecs de connexion
+  // déverrouille le compte
   await resetLoginAttempts(user.email);
 }

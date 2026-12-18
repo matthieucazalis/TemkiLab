@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { AppIcon } from "@/components/icons";
+import { AppIcon, StarIcon } from "@/components/icons";
 import { PresetCard, type MineItem } from "@/components/setups/preset-card";
 import { ReceivedCard, type ReceivedItem } from "@/components/setups/received-card";
 import { Input } from "@/components/ui/input";
@@ -11,9 +11,7 @@ import { useT } from "@/i18n/client";
 
 type Tab = "mine" | "received";
 
-// La page « Mes setups » : deux onglets (les miens, ceux partagés avec moi),
-// une recherche par nom et un filtre « Favoris ». Les setups viennent du
-// serveur ; ici on ne fait que trier et afficher.
+// page des setups : onglets, recherche, favoris
 export function SetupsBoard({
   mine,
   received,
@@ -109,7 +107,10 @@ export function SetupsBoard({
                     : "text-muted-foreground ring-border hover:text-foreground"
                 }`}
               >
-                ★ {t("setups.search.favorites")}
+                <span className="inline-flex items-center gap-1.5">
+                  <StarIcon size={14} />
+                  {t("setups.search.favorites")}
+                </span>
               </button>
             </div>
           )}

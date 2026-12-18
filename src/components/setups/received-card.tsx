@@ -19,8 +19,7 @@ export type ReceivedItem = {
   gear: string | null;
 };
 
-// Un setup que quelqu'un a partagé avec moi : je peux l'ouvrir, en garder une
-// copie, ou le retirer de ma liste. Je ne peux pas modifier l'original.
+// carte d'un setup reçu
 export function ReceivedCard({ item }: { item: ReceivedItem }) {
   const t = useT();
   const tag = LOCALE_TAGS[useLocale()];

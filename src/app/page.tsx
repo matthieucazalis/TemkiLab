@@ -11,11 +11,10 @@ import { getPreset, getSharedPreset } from "@/services/preset.service";
 
 export async function generateMetadata() {
   const t = await getT();
-  return { title: `${t("common.appName")} – ${t("landing.tagline")}` };
+  return { title: `${t("common.appName")} - ${t("landing.tagline")}` };
 }
 
-// « / » : page vitrine pour un visiteur, simulateur (accueil de l'app)
-// pour un utilisateur connecté.
+// accueil : vitrine ou simulateur selon la connexion
 export default async function Home({
   searchParams,
 }: {
@@ -29,10 +28,9 @@ export default async function Home({
   const [profiles, lenses, ownPreset, sharedPreset] = await Promise.all([
     listCameraProfiles(),
     listLenses(),
-    // « /?preset=... » rouvre un de ses setups ; getPreset ne renvoie que les siens
+    // réouverture d'un de ses setups
     presetId ? getPreset(user.id, presetId) : null,
-    // « /?shared=... » ouvre un setup partagé avec soi (lecture seule : on
-    // l'enregistre pour en garder sa propre copie)
+    // ouverture d'un setup partagé
     sharedId ? getSharedPreset(user.id, sharedId) : null,
   ]);
   const preset = ownPreset ?? sharedPreset;
@@ -44,7 +42,7 @@ export default async function Home({
     <AppShell>
       <main id="main-content">
         <SimulatorApp
-          // la clé remet l'état à zéro quand on passe d'un setup à un autre
+          // la clé remet le simulateur à zéro entre deux setups
           key={preset ? `${ownPreset ? "own" : "shared"}-${preset.id}` : "new"}
           profiles={profiles}
           lenses={lenses}

@@ -1,5 +1,4 @@
-// Du setup enregistré à la session du simulateur, et inversement : fonctions
-// pures, sans React ni base de données.
+// setup enregistré <-> session du simulateur
 import { normalizeState } from "./reducer";
 import {
   INITIAL_SESSION,
@@ -12,23 +11,20 @@ import {
   type SimulatorState,
 } from "@/lib/validators/simulator";
 
-// Ce que la base conserve d'un setup (le champ `state` est du JSON : on ne lui
-// fait pas confiance, il est revalidé à chaque lecture).
+// ce que la base conserve d'un setup
 export type StoredPreset = {
   state: unknown;
   lensId: string | null;
   cameraProfileId: string | null;
 };
 
-// État lisible d'un setup, ou null s'il est corrompu ou d'une ancienne version.
+// état lisible d'un setup, sinon null
 export function parsePresetState(state: unknown): SimulatorState | null {
   const parsed = simulatorStateSchema.safeParse(state);
   return parsed.success ? parsed.data : null;
 }
 
-// Retrouve exactement les réglages d'un setup. Un boîtier ou un objectif
-// supprimé du catalogue depuis est simplement oublié, et l'état est remis
-// dans les règles de ce qui reste. Un état illisible donne la session de départ.
+// retrouve les réglages d'un setup
 export function restoreSession(
   preset: StoredPreset,
   catalog: Catalog,
@@ -55,7 +51,7 @@ export type PresetSummary = {
   orientation: SimulatorState["ratio"]["orientation"];
 };
 
-// Les réglages à afficher sur une vignette ; null si l'état est illisible.
+// réglages affichés sur une vignette
 export function summarizePreset(state: unknown): PresetSummary | null {
   const sim = parsePresetState(state);
   if (!sim) return null;

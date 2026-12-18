@@ -1,6 +1,4 @@
-// Formules optiques de TemkiLab : des fonctions PURES.
-// Pas de React, pas de Prisma, pas de navigateur : on donne des nombres,
-// on récupère un nombre. C'est ce qui les rend faciles à tester.
+// formules optiques : fonctions pures
 function assertPositive(name: string, value: number) {
   if (!Number.isFinite(value) || value <= 0) {
     throw new RangeError(
@@ -71,7 +69,7 @@ export function minShutterSeconds(
   assertPositive("focalEq", focalEq);
   if (!Number.isFinite(stabilizationStops) || stabilizationStops < 0) {
     throw new RangeError(
-      `stabilizationStops doit être un nombre ≥ 0 (reçu : ${stabilizationStops})`,
+      `stabilizationStops doit être un nombre >= 0 (reçu : ${stabilizationStops})`,
     );
   }
   return 2 ** stabilizationStops / focalEq;

@@ -1,6 +1,4 @@
-// Le serveur tourne en UTC (conteneur Docker, Vercel…) alors que les
-// utilisateurs sont en France : sans fuseau explicite, les heures affichées
-// auraient 1 à 2 h de décalage. On fixe donc le fuseau de l'application.
+// fuseau de Paris, quel que soit celui du serveur
 import { DEFAULT_LOCALE, LOCALE_TAGS, type Locale } from "@/i18n/config";
 
 export const APP_TIME_ZONE = "Europe/Paris";
@@ -15,13 +13,12 @@ export function formatDate(date: Date, locale: Locale = DEFAULT_LOCALE) {
   });
 }
 
-// Une échéance est une date sans heure, stockée à minuit UTC : on l'affiche en
-// UTC, sinon elle reculerait d'un jour selon le fuseau.
+// échéance : date sans heure, affichée en UTC
 export function formatDueDate(date: Date, locale: Locale = DEFAULT_LOCALE) {
   return date.toLocaleDateString(LOCALE_TAGS[locale], { timeZone: "UTC" });
 }
 
-// Décalage (en ms) entre l'heure murale du fuseau et UTC à un instant donné.
+// décalage du fuseau par rapport à UTC
 function zoneOffsetMs(instant: Date, timeZone: string) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone,
@@ -46,8 +43,7 @@ function zoneOffsetMs(instant: Date, timeZone: string) {
   return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
 }
 
-// Minuit (heure de Paris) du jour « AAAA-MM-JJ », décalé de `plusDays` jours.
-// Renvoie undefined si la date est absente ou invalide.
+// minuit à Paris du jour donné
 export function startOfDayInAppZone(
   value: string | undefined,
   plusDays = 0,

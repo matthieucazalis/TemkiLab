@@ -10,10 +10,7 @@ export async function setAvatar(userId: string, dataUrl: string | null) {
   });
 }
 
-// Droit à l'effacement (RGPD, art. 17). On anonymise plutôt que de supprimer la
-// ligne : si tu ajoutes des données partagées (contenus, historique), elles
-// restent cohérentes mais ne sont plus rattachées à une personne identifiable.
-// Pense à compléter cette fonction quand tu ajoutes des modèles liés à User.
+// droit à l'effacement : anonymisation
 export async function deleteAccount(userId: string, password: string) {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user || user.deletedAt) throw new WrongPasswordError();
@@ -23,11 +20,9 @@ export async function deleteAccount(userId: string, password: string) {
   await prisma.$transaction(async (tx) => {
     await tx.passwordResetToken.deleteMany({ where: { userId } });
     await tx.apiToken.deleteMany({ where: { userId } });
-    // La ligne User reste (anonymisée) : ses setups doivent donc être effacés.
+    // supprime les setups du compte
     await tx.simulationPreset.deleteMany({ where: { userId } });
-    // Setups reçus d'autres comptes : la ligne User reste (anonymisée), donc
-    // ces partages ne partiraient pas tout seuls. Ceux de ses propres setups
-    // sont partis avec eux (suppression en cascade).
+    // supprime aussi les partages reçus
     await tx.presetShare.deleteMany({ where: { recipientId: userId } });
 
     await tx.user.update({
@@ -35,7 +30,7 @@ export async function deleteAccount(userId: string, password: string) {
       data: {
         name: DELETED_USER_NAME,
         email: `deleted-${userId}@deleted.invalid`,
-        // valeur qui n'est pas une empreinte bcrypt valide : aucune connexion possible
+        // empreinte invalide : connexion impossible
         passwordHash: "!deleted",
         avatar: null,
         locale: null,
@@ -46,9 +41,7 @@ export async function deleteAccount(userId: string, password: string) {
   });
 }
 
-// Droit d'accès et à la portabilité (RGPD, art. 15 et 20) : toutes les données
-// rattachées au compte, dans un format lisible par une machine.
-// Ajoute ici les données de tes propres modèles.
+// export des données du compte (RGPD)
 export async function exportUserData(userId: string) {
   const user = await prisma.user.findUniqueOrThrow({
     where: { id: userId },
@@ -74,8 +67,7 @@ export async function exportUserData(userId: string) {
       createdAt: true,
       lens: { select: { brand: true, model: true } },
       cameraProfile: { select: { name: true } },
-      // nombre de comptes avec qui il est partagé (sans leurs emails : ce sont
-      // des données de tiers)
+      // nombre de comptes de partage, sans emails
       _count: { select: { shares: true } },
     },
   });

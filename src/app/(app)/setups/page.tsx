@@ -10,7 +10,7 @@ export async function generateMetadata() {
   return { title: t("setups.title") };
 }
 
-// « Brand modèle · Boîtier », ou null quand aucun matériel n'est choisi.
+// libellé du matériel (objectif - boîtier)
 function gearLabel(
   lens: { brand: string; model: string } | null,
   profile: { name: string } | null,
@@ -18,11 +18,11 @@ function gearLabel(
   return (
     [lens && `${lens.brand} ${lens.model}`, profile?.name]
       .filter(Boolean)
-      .join(" · ") || null
+      .join(" - ") || null
   );
 }
 
-// Mes setups et ceux que d'autres comptes ont partagés avec moi.
+// page des setups : les miens et les reçus
 export default async function SetupsPage() {
   const user = await requireUser();
   const [t, presets, received] = await Promise.all([

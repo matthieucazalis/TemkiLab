@@ -2,7 +2,7 @@
 
 import { useT } from "@/i18n/client";
 
-// Page d'erreur propre en dernier recours : aucun détail technique affiché.
+// page d'erreur sans détail technique
 export default function ErrorPage({
   reset,
 }: {

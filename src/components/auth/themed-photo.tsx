@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-// Une photo par thème
-
+// photo selon le thème
 const LIGHT_PHOTO = "/auth/login.webp"; // arbres à contre-jour
 const DARK_PHOTO = "/auth/register.webp"; // poteau à l'heure bleue
 

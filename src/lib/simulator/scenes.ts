@@ -1,12 +1,7 @@
-// Les scènes du simulateur : des illustrations découpées en COUCHES de
-// profondeur (0 = tout près, 1 = très loin). Chaque couche est une liste de
-// formes simples. Pas de fichier image : la profondeur est connue exactement,
-// c'est elle qui sert à calculer le flou.
-// La mire (« chart ») n'est pas ici : c'est une image plate, sans profondeur.
-// Fonctions pures, sans React.
+// scènes en couches de profondeur
 import { SCENES } from "./scene-data";
 
-// Dans l'ordre de la pellicule. Le Stickman viendra en dernier.
+// ordre de la pellicule
 export const SCENE_IDS = [
   "chart",
   "landscape",
@@ -17,7 +12,7 @@ export const SCENE_IDS = [
 export type SceneId = (typeof SCENE_IDS)[number];
 export type LayeredSceneId = Exclude<SceneId, "chart">;
 
-// Coordonnées normalisées dans la scène : x et y entre 0 et 1.
+// point normalisé (0 à 1)
 export type Point = { x: number; y: number };
 
 export type Shape =
@@ -39,19 +34,18 @@ export type Shape =
     };
 
 export type Layer = {
-  depth: number; // 0 (proche) à 1 (loin)
+  depth: number; // 0 proche, 1 loin
   shapes: readonly Shape[];
 };
 
-// Trois points de mise au point proposés pour chaque scène. Le sujet sert de
-// point de départ.
+// trois points de mise au point par scène
 export type FocusTargets = { near: Point; subject: Point; far: Point };
 
 export type Scene = {
   id: LayeredSceneId;
-  width: number; // taille du dessin, en unités du SVG
+  width: number; // taille du dessin
   height: number;
-  // Rangées du plus loin au plus proche : c'est l'ordre de dessin.
+  // couches du fond vers l'avant
   layers: readonly Layer[];
   focusTargets: FocusTargets;
 };
@@ -61,7 +55,7 @@ function pointInPolygon(
   x: number,
   y: number,
 ): boolean {
-  // Lancer de rayon : on compte combien de côtés le rayon horizontal traverse.
+  // lancer de rayon : points dans un polygone
   let inside = false;
   for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
     const [xi, yi] = points[i];
@@ -89,8 +83,7 @@ function containsPoint(shape: Shape, x: number, y: number): boolean {
   }
 }
 
-// Profondeur de ce qu'on voit en (x, y), en unités de la scène : celle de la
-// couche la plus proche qui recouvre le point. Rien ne le recouvre : l'infini (1).
+// profondeur de ce qu'on voit en (x, y)
 export function depthAt(scene: Scene, x: number, y: number): number {
   let nearest = 1;
   for (const layer of scene.layers) {
@@ -101,14 +94,12 @@ export function depthAt(scene: Scene, x: number, y: number): number {
   return nearest;
 }
 
-// La scène dessinée pour cet identifiant, ou null : la mire, et tout
-// identifiant inconnu (valeur de départ « default », ancien preset), se
-// comportent comme la mire au lieu de planter.
+// scène de cet identifiant, sinon null (mire)
 export function findScene(id: string): Scene | null {
   return SCENES.find((scene) => scene.id === id) ?? null;
 }
 
-// Identifiant à mettre en avant dans la pellicule.
+// identifiant mis en avant dans la pellicule
 export function resolveSceneId(id: string): SceneId {
   return SCENE_IDS.find((known) => known === id) ?? "chart";
 }

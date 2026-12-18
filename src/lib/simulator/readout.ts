@@ -7,7 +7,7 @@ import type { SimulatorState } from "@/lib/validators/simulator";
 
 export type SensorKind = "MICRO_43" | "APS_C" | "FULL_FRAME" | "MEDIUM_FORMAT";
 
-// Du plus petit au plus grand capteur
+// du plus petit au plus grand capteur
 const SENSOR_RANK: Record<SensorKind, number> = {
   MICRO_43: 0,
   APS_C: 1,
@@ -15,8 +15,7 @@ const SENSOR_RANK: Record<SensorKind, number> = {
   MEDIUM_FORMAT: 3,
 };
 
-// coverage
-
+// l'objectif couvre-t-il le capteur
 export function lensCoversSensor(
   coverage: SensorKind | null,
   sensor: SensorKind,
@@ -53,8 +52,7 @@ export function computeReadout(
   };
 }
 
-//temps de pose
-
+// affichage du temps de pose
 export function formatShutter(seconds: number, locale = "fr"): string {
   if (!Number.isFinite(seconds) || seconds <= 0) {
     throw new RangeError(

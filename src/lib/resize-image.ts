@@ -1,7 +1,6 @@
-// Côté navigateur uniquement : recadre une image en carré (centre) et la réduit
-// à `size` pixels, en JPEG. Une photo de téléphone de 5 Mo devient ~20 Ko.
+// navigateur : recadrage carré et réduction en JPEG
 export async function imageFileToAvatar(file: File, size = 256) {
-  // imageOrientation : respecte l'orientation EXIF des photos prises au téléphone
+  // respecte l'orientation EXIF
   const bitmap = await createImageBitmap(file, {
     imageOrientation: "from-image",
   });

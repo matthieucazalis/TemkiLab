@@ -10,9 +10,7 @@ function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-// Barre latérale (écran large) ou barre du bas (mobile) : mêmes liens, deux
-// dispositions. Une icône et son nom, toujours visibles ; l'élément actif est
-// marqué par un trait sur le bord de l'écran, sans décor : mat et sobre.
+// liens de navigation, deux dispositions
 export function NavLinks({
   items,
   orientation,
@@ -43,8 +41,7 @@ export function NavLinks({
                   : `relative flex flex-1 flex-col items-center justify-center gap-1 overflow-hidden px-1 py-1.5 text-center text-[0.68rem] font-medium leading-tight outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring ${active ? "text-sidebar-foreground" : "text-sidebar-foreground/70"}`
               }
             >
-              {/* Le trait de l'élément actif : à gauche sur la barre latérale
-                  (collé au bord de l'écran), en haut sur la barre du bas. */}
+              {/* trait de l'élément actif */}
               {active && (
                 <span
                   aria-hidden="true"

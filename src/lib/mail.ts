@@ -2,9 +2,7 @@ import nodemailer from "nodemailer";
 
 export type Mail = { to: string; subject: string; text: string };
 
-// Envoi réel si SMTP_HOST est défini. Sinon (développement, démonstration), le
-// message est écrit dans la console du serveur : le lien reste utilisable sans
-// serveur de messagerie.
+// envoi SMTP, sinon affichage dans la console
 export async function sendMail(mail: Mail) {
   const host = process.env.SMTP_HOST;
   if (!host) {

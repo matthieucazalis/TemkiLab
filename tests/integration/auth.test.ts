@@ -21,7 +21,7 @@ import {
 import { purgeExpiredData } from "@/services/maintenance.service";
 import { PASSWORD, cleanup, makeUser } from "./helpers";
 
-// On intercepte l'envoi pour récupérer le lien contenu dans l'e-mail
+// intercepte l'e-mail pour lire le lien
 const sent = vi.hoisted(
   () => [] as { to: string; subject: string; text: string }[],
 );
@@ -136,7 +136,7 @@ describe("authentification", () => {
 
       const token = tokenFrom(sent[0]);
       expect(token).toHaveLength(64);
-      // le jeton n'est jamais stocké en clair
+      // jeton jamais stocké en clair
       const rows = await prisma.passwordResetToken.findMany({
         where: { userId: user.id },
       });
@@ -212,7 +212,7 @@ describe("authentification", () => {
       const user = await makeUser("reset");
       created.push(user.id);
       for (let i = 0; i < 5; i++) await request(user.email);
-      // seules les 3 premières demandes envoient un e-mail
+      // seules 3 demandes envoient un e-mail
       expect(sent).toHaveLength(3);
     });
 

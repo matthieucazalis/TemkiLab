@@ -6,11 +6,7 @@ import { getT } from "@/i18n/server";
 import { auth, signOut } from "@/lib/auth";
 import { getUserById } from "@/services/user.service";
 
-// Coque commune à toutes les pages : une barre latérale mate sur ordinateur,
-// une barre en bas sur mobile. Pas d'ombre, pas de forme flottante : un aplat
-// légèrement plus sombre que la page, séparé d'un simple filet.
-// Le contenu de chaque page décide lui-même de sa hauteur (le simulateur
-// occupe tout l'écran, les autres pages défilent).
+// structure commune : barre latérale ou barre du bas
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const [session, t] = await Promise.all([auth(), getT()]);
   const user = session?.user?.id ? await getUserById(session.user.id) : null;

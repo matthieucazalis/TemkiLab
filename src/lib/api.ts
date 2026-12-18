@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { authenticateApiToken } from "@/services/api-token.service";
 
-// Format d'erreur unique de l'API : { "error": { "code": "...", "message": "..." } }
+// format d'erreur unique de l'API
 export function apiError(status: number, code: string, message: string) {
   return Response.json(
     { error: { code, message } },
@@ -25,7 +25,7 @@ type Handler<P> = (ctx: {
   request: Request;
 }) => Promise<Response>;
 
-// Corps JSON d'une requête d'écriture, avec une taille maximale
+// lecture du JSON avec taille maximale
 export async function readJson(
   request: Request,
   maxChars = 20_000,
@@ -48,19 +48,13 @@ export function badBody(reason: "too_large" | "invalid_json") {
     : apiError(400, "invalid_json", "Request body must be valid JSON.");
 }
 
-// Erreurs métier → réponses HTTP. Les droits sont vérifiés par les services :
-// ici on ne fait que traduire leurs erreurs. Ajoute tes propres classes d'erreur
-// ici (ex. NotFoundError → 404, ConflictError → 409).
+// erreurs métier traduites en réponses HTTP
 function domainError(e: unknown): Response | null {
   void e;
   return null;
 }
 
-// Enveloppe commune : authentification, compte supprimé, erreurs métier.
-//  - Application mobile : en-tête « Authorization: Bearer tok_… » (jeton révocable).
-//  - Navigateur : cookie de session, en LECTURE SEULE. Les écritures exigent un
-//    jeton : un cookie est envoyé automatiquement par le navigateur, donc
-//    accepter des écritures avec lui exposerait aux attaques CSRF.
+// enveloppe commune : authentification et erreurs
 export function withUser<P = Record<string, never>>(handler: Handler<P>) {
   return async (
     request: Request,

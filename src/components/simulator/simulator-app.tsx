@@ -25,23 +25,14 @@ import {
 } from "@/lib/simulator/framing";
 import { formatShutter, lensCoversSensor } from "@/lib/simulator/readout";
 import { findScene } from "@/lib/simulator/scenes";
+import type { Point } from "@/lib/simulator/scenes";
 import type {
   CatalogLens,
   CatalogProfile,
   SimulatorSession,
 } from "@/lib/simulator/session";
 
-// Page d'accueil : le simulateur occupe tout l'écran.
-//
-//  ┌─ rail ─┬──────────── viseur ────────────┬─ panneau ─┐
-//  │        │ HUD : 50 mm  f/2.8  1/60  3:2   │ Matériel  │
-//  │        │                                │ Cadrage   │
-//  │        │        [ cadre + repères ]     │ Équival.  │
-//  │        │────────────────────────────────│           │
-//  │        │ règle de focale | bague f/     │           │
-//  │        │ pellicule de scènes            │           │
-//  └────────┴────────────────────────────────┴───────────┘
-// Sur mobile, le viseur prend l'écran et le panneau défile en dessous.
+// page d'accueil : viseur à gauche, panneau de réglages à droite
 export function SimulatorApp({
   profiles,
   lenses,
@@ -51,13 +42,20 @@ export function SimulatorApp({
 }: {
   profiles: CatalogProfile[];
   lenses: CatalogLens[];
-  initialSession?: SimulatorSession; // un setup enregistré à rouvrir
-  sharedBy?: string; // nom de qui a partagé le setup ouvert, le cas échéant
+  initialSession?: SimulatorSession; // setup enregistré à rouvrir
+  sharedBy?: string; // nom de qui a partagé le setup
   legalLinks?: React.ReactNode;
 }) {
   const t = useT();
   const tag = LOCALE_TAGS[useLocale()];
   const [showGrid, setShowGrid] = useState(false);
+
+  // cadrage figé au clic quand on est zoomé, recentré sur la mise au point au prochain zoom
+  const [view, setView] = useState<{
+    sceneId: string;
+    point: Point;
+    zoom: number;
+  } | null>(null);
 
   const catalog = useMemo(() => ({ profiles, lenses }), [profiles, lenses]);
   const { sim, dispatch, profile, lens, readout } = useSimulator(
@@ -70,19 +68,21 @@ export function SimulatorApp({
   const number = (value: number) =>
     value.toLocaleString(tag, { maximumFractionDigits: 1 });
 
-  // Scène dessinée (null : la mire). On calcule quelle zone du dessin le cadre
-  // laisse voir, quel plan est net, et de combien chaque couche est floue.
+  // scène : zone visible, plan net et flou par couche
   const scene = findScene(sim.sceneId);
   let render: SceneRender | null = null;
   if (scene) {
     const focusPoint = sim.focusPoint ?? scene.focusTargets.subject;
-    // Le zoom se fait sur le point de mise au point, pas seulement au centre.
+    const viewCenter =
+      view && view.sceneId === sim.sceneId && view.zoom === zoom
+        ? view.point
+        : focusPoint;
     const region = visibleRegion(
       scene.width,
       scene.height,
       aspect,
       zoom,
-      focusPoint,
+      viewCenter,
     );
     const focusDepth = focusDepthOf(scene, focusPoint);
     render = {
@@ -98,7 +98,12 @@ export function SimulatorApp({
           regionHeight: region.h,
         }),
       ),
-      onFocus: (point) => dispatch({ type: "setFocusPoint", point }),
+      // zoomé : seule la mise au point bouge
+      onFocus: (point) => {
+        dispatch({ type: "setFocusPoint", point });
+        if (zoom <= 1.001) setView(null);
+        else setView({ sceneId: scene.id, point: viewCenter, zoom });
+      },
     };
   }
 

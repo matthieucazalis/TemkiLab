@@ -10,28 +10,28 @@ import {
 import { findScene } from "./scenes";
 
 describe("visibleRegion", () => {
-  it("ratio de la scène à ×1 : la scène entière", () => {
+  it("ratio de la scène à x1 : la scène entière", () => {
     expect(visibleRegion(1200, 800, 1.5, 1)).toEqual({ x: 0, y: 0, w: 1200, h: 800 });
   });
 
-  it("carré à ×1 : pleine hauteur, centré", () => {
+  it("carré à x1 : pleine hauteur, centré", () => {
     expect(visibleRegion(1200, 800, 1, 1)).toEqual({ x: 200, y: 0, w: 800, h: 800 });
   });
 
-  it("16:9 à ×1 : pleine largeur, centré en hauteur", () => {
+  it("16:9 à x1 : pleine largeur, centré en hauteur", () => {
     const r = visibleRegion(1200, 800, 16 / 9, 1);
     expect(r.w).toBe(1200);
     expect(r.h).toBeCloseTo(675);
     expect(r.y).toBeCloseTo(62.5);
   });
 
-  it("portrait à ×1 : pleine hauteur", () => {
+  it("portrait à x1 : pleine hauteur", () => {
     const r = visibleRegion(1200, 800, 2 / 3, 1);
     expect(r.h).toBe(800);
     expect(r.w).toBeCloseTo(533.33, 1);
   });
 
-  it("le zoom ×2 divise la zone par deux, toujours au centre", () => {
+  it("le zoom x2 divise la zone par deux, toujours au centre", () => {
     expect(visibleRegion(1200, 800, 1.5, 2)).toEqual({ x: 300, y: 200, w: 600, h: 400 });
   });
 
@@ -70,7 +70,7 @@ describe("visibleRegion", () => {
       });
     });
 
-    it("à ×1 avec le ratio de la scène, rien ne bouge : la scène entière", () => {
+    it("à x1 avec le ratio de la scène, rien ne bouge : la scène entière", () => {
       expect(visibleRegion(1200, 800, 1.5, 1, { x: 0.9, y: 0.1 })).toEqual({
         x: 0,
         y: 0,
@@ -79,8 +79,8 @@ describe("visibleRegion", () => {
       });
     });
 
-    it("à ×1 avec un cadre plus étroit, la zone suit le point dans la scène", () => {
-      // carré : 800 de large dans une scène de 1200, donc 400 de jeu
+    it("à x1 avec un cadre plus étroit, la zone suit le point dans la scène", () => {
+      // carré dans une scène de 1200 : 400 de jeu
       expect(visibleRegion(1200, 800, 1, 1, { x: 1, y: 0.5 }).x).toBe(400);
       expect(visibleRegion(1200, 800, 1, 1, { x: 0, y: 0.5 }).x).toBe(0);
     });
@@ -111,7 +111,7 @@ describe("layerBlurStd", () => {
     expect(layerBlurStd({ ...base, depth: 0 })).toBe(0);
   });
 
-  it("(focale / ouverture) × écart × facteur × hauteur du cadre", () => {
+  it("(focale / ouverture) x écart x facteur x hauteur du cadre", () => {
     expect(layerBlurStd(base)).toBeCloseTo(50 * BLUR_FACTOR * 800);
   });
 
@@ -142,7 +142,7 @@ describe("focusDepthOf", () => {
 
 describe("sceneToFrame et frameToScene", () => {
   const scene = { width: 1200, height: 800 };
-  const region = { x: 300, y: 200, w: 600, h: 400 }; // zoom ×2 au centre
+  const region = { x: 300, y: 200, w: 600, h: 400 }; // zoom x2 au centre
 
   it("le centre de la scène est le centre du cadre", () => {
     expect(sceneToFrame(scene, region, { x: 0.5, y: 0.5 })).toEqual({ x: 0.5, y: 0.5 });

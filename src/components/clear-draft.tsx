@@ -7,7 +7,7 @@ export function ClearDraft({ storageKey }: { storageKey: string }) {
     try {
       window.localStorage.removeItem(storageKey);
     } catch {
-      /* ignoré */
+    // erreur ignorée
     }
   }, [storageKey]);
   return null;

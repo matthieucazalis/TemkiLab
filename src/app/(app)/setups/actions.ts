@@ -29,8 +29,7 @@ import {
 
 export type PresetResult = { error?: string; success?: string; id?: string };
 
-// Enregistre l'état courant du simulateur. `input` vient du navigateur : il est
-// entièrement revalidé ici.
+// enregistrement du setup courant (entrée revalidée)
 export async function savePresetAction(input: unknown): Promise<PresetResult> {
   const [user, t] = await Promise.all([requireUser(), getT()]);
   const parsed = savePresetSchema.safeParse(input);
@@ -98,8 +97,7 @@ export async function deletePresetAction(id: string): Promise<PresetResult> {
   return { success: t("setups.deleted") };
 }
 
-// Partage un de MES setups avec le compte qui a cet email. Le message de succès
-// est le même que le compte existe ou non (voir sharePreset).
+// partage d'un setup avec un autre compte (réponse neutre)
 export async function sharePresetAction(
   _prev: PresetResult | undefined,
   formData: FormData,
@@ -139,7 +137,7 @@ export async function revokeShareAction(
   return { success: t("setups.share.revoked") };
 }
 
-// Un setup reçu : en garder une copie parmi les siens.
+// copie d'un setup reçu parmi les siens
 export async function copySharedPresetAction(
   presetId: string,
 ): Promise<PresetResult> {
@@ -159,7 +157,7 @@ export async function copySharedPresetAction(
   }
 }
 
-// Un setup reçu : le retirer de sa liste.
+// retrait d'un setup reçu de sa liste
 export async function dismissSharedPresetAction(
   presetId: string,
 ): Promise<PresetResult> {

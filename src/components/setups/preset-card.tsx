@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { StarIcon } from "@/components/icons";
 import { useActionState, useState, useTransition } from "react";
 import {
   deletePresetAction,
@@ -22,15 +23,14 @@ export type MineItem = {
   name: string;
   isFavorite: boolean;
   summary: PresetSummary | null; // null : réglages illisibles
-  gear: string | null; // « Sony FE 85mm · Reflex APS-C », null en mode Général
+  gear: string | null; // matériel affiché, null en mode Général
   recipients: { id: string; label: string }[]; // comptes avec qui il est partagé
 };
 
 const LINK_BUTTON =
   "inline-flex h-9 items-center rounded-full px-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60";
 
-// Un de MES setups : vignette, réglages, et les actions. Le panneau de partage
-// s'ouvre dans la carte (pas de fenêtre à part : le focus reste là où il est).
+// carte d'un de mes setups
 export function PresetCard({ preset }: { preset: MineItem }) {
   const t = useT();
   const tag = LOCALE_TAGS[useLocale()];
@@ -74,7 +74,7 @@ export function PresetCard({ preset }: { preset: MineItem }) {
               className="rounded-md bg-black/55 px-1.5 py-0.5 text-[0.7rem] text-white"
               aria-label={t("setups.tile.favorite")}
             >
-              ★
+              <StarIcon size={12} />
             </span>
           )}
           {preset.recipients.length > 0 && (
@@ -144,7 +144,7 @@ export function PresetCard({ preset }: { preset: MineItem }) {
               }
               className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-base text-muted-foreground outline-none ring-1 ring-border transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60"
             >
-              <span aria-hidden="true">{preset.isFavorite ? "★" : "☆"}</span>
+              <span aria-hidden="true"><StarIcon filled={preset.isFavorite} size={16} /></span>
             </button>
           </div>
           <div className="flex items-center justify-between border-t border-border pt-2">

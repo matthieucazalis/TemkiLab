@@ -30,7 +30,7 @@ describe("description OpenAPI", () => {
         .map((s) => (s.startsWith("{") ? `[${s.slice(1, -1)}]` : s));
       const file = join(base, ...segments, "route.ts");
       expect(existsSync(file), `route manquante pour ${path}`).toBe(true);
-      // chaque méthode décrite est bien exportée par le fichier
+      // chaque méthode décrite est exportée
       const source = readFileSync(file, "utf-8");
       for (const method of Object.keys(
         openApiSpec.paths[path as keyof typeof openApiSpec.paths],

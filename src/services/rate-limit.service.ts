@@ -16,8 +16,7 @@ async function currentCount(key: string) {
   return row.count;
 }
 
-// Une seule requête SQL atomique : lire puis écrire en deux temps laisserait
-// passer des tentatives en rafale (chacune lirait le même compteur).
+// requête atomique pour compter les tentatives
 async function increment(key: string) {
   const now = new Date();
   const expiredBefore = new Date(now.getTime() - WINDOW_MS);
@@ -53,7 +52,7 @@ export async function registerLoginFailure(email: string, ip: string | null) {
   ]);
 }
 
-// Une connexion réussie remet à zéro le compteur de l'email (pas celui de l'IP).
+// connexion réussie : remise à zéro de l'email
 export async function resetLoginAttempts(email: string) {
   await prisma.rateLimit.deleteMany({ where: { key: emailKey(email) } });
 }
@@ -61,8 +60,7 @@ export async function resetLoginAttempts(email: string) {
 const resetEmailKey = (email: string) => `reset:email:${email.toLowerCase()}`;
 const resetIpKey = (ip: string) => `reset:ip:${ip}`;
 
-// Chaque demande compte, qu'un compte existe ou non (sinon la limite révélerait
-// quels emails sont inscrits). Renvoie true si la demande doit être ignorée.
+// chaque demande compte, compte existant ou non
 export async function consumePasswordResetQuota(
   email: string,
   ip: string | null,
@@ -82,7 +80,7 @@ export async function consumePasswordResetQuota(
   return blocked;
 }
 
-// Ménage opportuniste : supprime les compteurs dont la fenêtre est terminée
+// supprime les compteurs expirés
 export async function purgeExpiredRateLimits() {
   const expiredBefore = new Date(Date.now() - WINDOW_MS);
   const { count } = await prisma.rateLimit.deleteMany({
@@ -91,9 +89,7 @@ export async function purgeExpiredRateLimits() {
   return count;
 }
 
-// Quota générique à fenêtre fixe (ex. messagerie : 20 messages par minute).
-// Même requête atomique que pour la connexion. Renvoie true si le quota est
-// dépassé (le message doit alors être refusé).
+// quota générique à fenêtre fixe
 export async function consumeQuota(
   key: string,
   max: number,

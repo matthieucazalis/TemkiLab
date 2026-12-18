@@ -5,7 +5,7 @@ export const LOGIN_LIMITS = {
   perIp: 20,
 } as const;
 
-// Demandes de réinitialisation de mot de passe : évite d'inonder une boîte mail
+// limites des demandes de réinitialisation
 export const RESET_LIMITS = {
   perEmail: 3,
   perIp: 10,

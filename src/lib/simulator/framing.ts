@@ -1,15 +1,10 @@
-// Du réglage au rendu : quelle partie de la scène est visible, et de combien
-// chaque couche est floue. Fonctions pures, sans React.
+// du réglage au rendu : zone visible et flou
 import { blurAmount } from "@/lib/optics/formulas";
 import { depthAt, type Point, type Scene } from "./scenes";
 
 export type Region = { x: number; y: number; w: number; h: number };
 
-// Zone de la scène que le cadre laisse voir. À ×1, c'est la plus grande zone
-// qui a le ratio du cadre et tient dans la scène ; le zoom la réduit.
-// `center` (coordonnées 0..1 de la scène) est le point sur lequel on cadre :
-// la zone se centre dessus, sans jamais sortir de la scène. Sans lui, on cadre
-// au centre. Un point près d'un bord donne donc une zone collée à ce bord.
+// zone de la scène visible dans le cadre
 export function visibleRegion(
   sceneWidth: number,
   sceneHeight: number,
@@ -40,13 +35,10 @@ export function visibleRegion(
   };
 }
 
-// Constante de réglage (pédagogique, pas physique) : transforme l'intensité
-// de flou de blurAmount en écart-type du flou, rapporté à la hauteur du cadre.
-// Ainsi le flou garde la même taille VISIBLE quel que soit le zoom.
+// intensité du flou (pédagogique)
 export const BLUR_FACTOR = 0.0005;
 
-// En dessous de ce rapport (écart-type / hauteur du cadre), le flou ne se voit
-// pas : on n'applique aucun filtre.
+// flou invisible en dessous : pas de filtre
 export const MIN_VISIBLE_BLUR_RATIO = 0.0004;
 
 export function layerBlurStd(input: {
@@ -60,15 +52,13 @@ export function layerBlurStd(input: {
   return blurAmount(optics) * BLUR_FACTOR * regionHeight;
 }
 
-// Profondeur du plan net : celle de ce qui se trouve au point de mise au point
-// (le sujet de la scène tant que l'utilisateur n'a rien choisi).
+// profondeur du plan net
 export function focusDepthOf(scene: Scene, focusPoint?: Point): number {
   const point = focusPoint ?? scene.focusTargets.subject;
   return depthAt(scene, point.x * scene.width, point.y * scene.height);
 }
 
-// Rend un point de la scène (coordonnées 0..1) en coordonnées du cadre
-// (0..1 aussi), vu à travers la zone visible. Hors du cadre : null.
+// point de la scène vers le cadre
 export function sceneToFrame(
   scene: Pick<Scene, "width" | "height">,
   region: Region,
@@ -80,8 +70,7 @@ export function sceneToFrame(
   return { x, y };
 }
 
-// Le chemin inverse : un point du cadre (0..1) devient un point de la scène
-// (0..1). C'est ce qu'un clic sur l'image donne comme point de mise au point.
+// point du cadre vers la scène
 export function frameToScene(
   scene: Pick<Scene, "width" | "height">,
   region: Region,

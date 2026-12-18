@@ -5,8 +5,7 @@ import { PreferencesBar } from "@/components/preferences-bar";
 import { SiteFooter } from "@/components/shell/site-footer";
 import { getT } from "@/i18n/server";
 
-// Page vitrine
-
+// page vitrine
 const PRIMARY_BUTTON =
   "inline-flex h-12 items-center justify-center rounded-full bg-auth-accent px-7 text-base font-medium text-auth-accent-fg outline-none transition-colors hover:bg-auth-accent/90 focus-visible:ring-3 focus-visible:ring-auth-accent/40";
 const TEXT_LINK =
@@ -41,7 +40,7 @@ export async function LandingPage() {
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* Accroche + photo */}
+        {/* accroche et photo */}
         <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-4 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14 lg:pb-24 lg:pt-8">
           <div className="space-y-8">
             <h1 className="font-display text-[clamp(2.25rem,5.5vw,4rem)] font-normal uppercase leading-[1.04] tracking-[0.02em] [word-spacing:0.15em] text-balance break-words">
@@ -68,7 +67,7 @@ export async function LandingPage() {
               crop="landing"
               sizes="(min-width: 1024px) 40vw, 100vw"
             />
-            {/* Pastille propre : lisible sans voile sur la photo */}
+            {/* pastilles sur la photo */}
             <ul className="absolute bottom-5 left-5 flex items-center divide-x divide-white/30 rounded-full bg-black/45 px-4 py-2 font-mono text-xs tabular-nums text-white backdrop-blur">
               <li className="pr-3">50 mm</li>
               <li className="px-3">f/2.8</li>
@@ -77,7 +76,7 @@ export async function LandingPage() {
           </div>
         </section>
 
-        {/* Ce que fait TemkiLab : une liste numérotée, sans cartes */}
+        {/* liste des fonctionnalités */}
         <section
           aria-labelledby="features-title"
           className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-24"
@@ -109,7 +108,7 @@ export async function LandingPage() {
           </ol>
         </section>
 
-        {/* Dernier appel */}
+        {/* appel à l'action final */}
         <section className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 lg:pb-24">
           <div className="rounded-[2.5rem] bg-auth-panel p-8 text-auth-panel-fg sm:p-14">
             <h2 className="max-w-xl font-display text-[clamp(1.9rem,4.4vw,3.35rem)] font-normal uppercase leading-[1.04] tracking-[0.02em] [word-spacing:0.15em] text-balance break-words">

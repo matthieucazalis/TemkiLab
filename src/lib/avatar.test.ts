@@ -18,7 +18,7 @@ describe("checkAvatarDataUrl", () => {
     expect(checkAvatarDataUrl(42)).toEqual({ ok: false, reason: "invalid" });
   });
 
-  it("refuse un type MIME non autorisé (SVG, HTML…)", () => {
+  it("refuse un type MIME non autorisé (SVG, HTML...)", () => {
     const svg = `data:image/svg+xml;base64,${Buffer.from("<svg onload=alert(1)/>").toString("base64")}`;
     const html = `data:text/html;base64,${Buffer.from("<script>1</script>").toString("base64")}`;
     expect(checkAvatarDataUrl(svg).ok).toBe(false);
@@ -33,7 +33,7 @@ describe("checkAvatarDataUrl", () => {
   it("refuse un fichier dont la signature ne correspond pas au type annoncé", () => {
     const fake = `data:image/png;base64,${Buffer.from("<script>alert(1)</script>").toString("base64")}`;
     expect(checkAvatarDataUrl(fake)).toEqual({ ok: false, reason: "invalid" });
-    // un PNG annoncé comme JPEG
+    // PNG annoncé comme JPEG
     expect(checkAvatarDataUrl(PNG.replace("image/png", "image/jpeg")).ok).toBe(
       false,
     );

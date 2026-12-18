@@ -3,8 +3,7 @@
 import { MIN_VISIBLE_BLUR_RATIO } from "@/lib/simulator/framing";
 import type { Scene, Shape } from "@/lib/simulator/scenes";
 
-// Les formes de fond dépassent du dessin de cette marge (voir scene-data.ts) :
-// la zone de calcul du flou doit les inclure, sinon les bords seraient coupés.
+// marge des formes de fond (voir scene-data.ts)
 const FILTER_MARGIN = 300;
 
 function ShapeView({ shape }: { shape: Shape }) {
@@ -41,11 +40,7 @@ function ShapeView({ shape }: { shape: Shape }) {
   }
 }
 
-// Les couches d'une scène, du fond vers l'avant. `blurs` donne un écart-type
-// de flou par couche (même ordre que scene.layers, en unités de la scène) ;
-// sans lui, tout est net (vignettes). `idPrefix` évite que deux scènes
-// affichées en même temps partagent les identifiants de leurs filtres.
-// À placer dans un <svg> dont le viewBox est en coordonnées de la scène.
+// couches d'une scène, du fond vers l'avant
 export function SceneLayers({
   scene,
   idPrefix,
@@ -96,8 +91,7 @@ export function SceneLayers({
   );
 }
 
-// Miniature d'une scène pour la pellicule : toute la scène, sans flou,
-// recadrée pour remplir la vignette.
+// miniature d'une scène, sans flou
 export function SceneThumb({
   scene,
   idPrefix,

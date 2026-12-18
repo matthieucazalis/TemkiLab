@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { StarIcon } from "@/components/icons";
 import { useActionState, useState, useTransition } from "react";
 import {
   deletePresetAction,
@@ -20,10 +21,10 @@ export type PresetTileData = {
   name: string;
   isFavorite: boolean;
   summary: PresetSummary | null; // null : réglages illisibles
-  gear: string | null; // « Sony FE 85mm · Reflex APS-C », null en mode Général
+  gear: string | null; // matériel affiché, null en mode Général
 };
 
-// Les noms de scènes existent déjà dans la pellicule du simulateur.
+// noms de scènes (clés de traduction)
 const SCENE_KEYS = {
   chart: "simulator.stage.sceneChart",
   landscape: "simulator.stage.sceneLandscape",
@@ -33,8 +34,7 @@ const SCENE_KEYS = {
   stickman: "simulator.stage.sceneStickman",
 } as const;
 
-// Une vue de la planche-contact : vignette, réglages, et les actions
-// (ouvrir, favori, renommer, supprimer).
+// vignette d'un setup avec ses actions
 export function PresetTile({ preset }: { preset: PresetTileData }) {
   const t = useT();
   const tag = LOCALE_TAGS[useLocale()];
@@ -75,7 +75,7 @@ export function PresetTile({ preset }: { preset: PresetTileData }) {
             className="absolute right-1.5 top-1.5 rounded-sm bg-black/55 px-1 text-[0.7rem] text-white"
             aria-label={t("setups.tile.favorite")}
           >
-            ★
+            <StarIcon size={12} />
           </span>
         )}
       </div>

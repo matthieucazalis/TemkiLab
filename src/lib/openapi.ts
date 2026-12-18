@@ -1,5 +1,4 @@
-// Description OpenAPI 3.0 de l'API REST. Elle est servie telle quelle sur
-// /api/v1/openapi.json et lue par la page /api-docs.
+// description OpenAPI de l'API REST
 const json = (schema: object) => ({ "application/json": { schema } });
 const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
 const error = { description: "Error", content: json(ref("Error")) };

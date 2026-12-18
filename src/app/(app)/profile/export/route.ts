@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { exportUserData } from "@/services/account.service";
 
-// Export RGPD : toutes les données du compte connecté, au format JSON.
+// export RGPD des données du compte
 export async function GET() {
   const session = await auth();
   if (!session?.user?.id) return new Response("Unauthorized", { status: 401 });

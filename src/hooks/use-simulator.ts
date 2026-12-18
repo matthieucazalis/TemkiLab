@@ -11,9 +11,7 @@ import {
   type SimulatorSession,
 } from "@/lib/simulator/session";
 
-// Branche la logique pure (session.ts) sur React : un état, des actions, et
-// les valeurs déjà calculées pour l'affichage.
-// `initial` permet de rouvrir un setup enregistré ; sans lui, session de départ.
+// branche la logique pure sur React
 export function useSimulator(catalog: Catalog, initial?: SimulatorSession) {
   const [session, dispatch] = useReducer(
     (current: SimulatorSession, action: SessionAction) =>

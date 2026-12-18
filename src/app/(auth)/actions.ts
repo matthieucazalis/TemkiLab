@@ -90,9 +90,9 @@ export async function forgotPasswordAction(
     locale,
     baseUrl: await getBaseUrl(),
   });
-  maybePurge(); // ménage opportuniste des données expirées
+  maybePurge(); // nettoyage des données expirées
 
-  // même réponse que le compte existe ou non
+  // réponse identique que le compte existe ou non
   return { sent: true };
 }
 

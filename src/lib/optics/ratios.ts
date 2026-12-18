@@ -1,6 +1,4 @@
-// ratios d'image
-// fonctions pures
-
+// ratios d'image : fonctions pures
 export const ALL_RATIOS = [
   "3:2",
   "4:3",
@@ -18,7 +16,7 @@ export function isKnownRatio(value: string): value is RatioValue {
   return (ALL_RATIOS as readonly string[]).includes(value);
 }
 
-//proportion
+// proportion largeur/hauteur
 export function aspectRatio(value: string, orientation: Orientation): number {
   if (!isKnownRatio(value)) {
     throw new RangeError(`ratio inconnu : ${value}`);
@@ -31,12 +29,12 @@ export function aspectRatio(value: string, orientation: Orientation): number {
   return orientation === "landscape" ? long / short : short / long;
 }
 
-//bouton inversion paysage portrait
+// inversion paysage / portrait
 export function flipOrientation(orientation: Orientation): Orientation {
   return orientation === "landscape" ? "portrait" : "landscape";
 }
 
-// simul sait
+// contexte connu du simulateur
 export type RatioContext =
   | { mode: "GENERAL" }
   | {
@@ -50,7 +48,7 @@ export type RatioGroups = {
   numeric: RatioValue[];
 };
 
-// affiche panneau controle avec les deux
+// ratios proposés dans le panneau
 export function availableRatios(context: RatioContext): RatioGroups {
   if (context.mode === "GENERAL") {
     return { native: [], numeric: [...ALL_RATIOS] };
@@ -61,7 +59,7 @@ export function availableRatios(context: RatioContext): RatioGroups {
     throw new RangeError(`Ration natif inconnu : ${nativeRatio}`);
   }
 
-  // filtre ALL_RATIOS
+  // ratios numériques filtrés
   const numeric = ALL_RATIOS.filter(
     (ratio) => ratio !== nativeRatio && unlockedRatios.includes(ratio),
   );

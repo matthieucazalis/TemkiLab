@@ -9,17 +9,16 @@ import { verifyCredentials } from "@/services/user.service";
 
 export const API_TOKEN_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 jours
 export const MAX_TOKENS_PER_USER = 10;
-const PREFIX = "tok_"; // reconnaissable par les outils de détection de secrets
+const PREFIX = "tok_"; // préfixe reconnu par les détecteurs de secrets
 
 export class TooManyAttemptsError extends Error {}
 export class InvalidCredentialsError extends Error {}
 
-// Seule l'empreinte est stockée : une fuite de la base ne donne aucun accès.
+// seule l'empreinte du jeton est stockée
 export const hashApiToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");
 
-// Connexion de l'application mobile : mêmes protections que la connexion web
-// (limitation par email et par IP, message identique pour tout échec).
+// connexion mobile : mêmes protections que le web
 export async function issueApiToken(input: {
   email: string;
   password: string;
@@ -48,7 +47,7 @@ export async function issueApiToken(input: {
         expiresAt,
       },
     });
-    // on garde les plus récents : un appareil perdu finit par être oublié
+    // on garde les jetons les plus récents
     const old = await tx.apiToken.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: "desc" },
@@ -68,8 +67,7 @@ export async function issueApiToken(input: {
   };
 }
 
-// Renvoie l'identifiant de l'utilisateur, ou null si le jeton est inconnu,
-// expiré, révoqué, ou si le compte a été supprimé.
+// utilisateur du jeton, ou null si invalide
 export async function authenticateApiToken(token: string) {
   if (!token.startsWith(PREFIX) || token.length > 200) return null;
   const row = await prisma.apiToken.findUnique({
@@ -78,7 +76,7 @@ export async function authenticateApiToken(token: string) {
   });
   if (!row || row.expiresAt <= new Date() || row.user.deletedAt) return null;
 
-  // « dernière utilisation » : au plus une écriture toutes les 5 minutes
+  // dernière utilisation : écriture toutes les 5 minutes
   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
   if (!row.lastUsedAt || row.lastUsedAt < fiveMinutesAgo)
     await prisma.apiToken.update({

@@ -3,8 +3,7 @@
 import { useEffect } from "react";
 import { useHapticsEnabled } from "@/i18n/client";
 
-// Équivalent web des vibrations (expo-haptics) : l'API Vibration fonctionne sur
-// Android (Chrome, Firefox) ; iOS ne l'expose pas, l'appel est alors sans effet.
+// vibrations (API Vibration, Android)
 const PATTERNS = {
   light: 10,
   success: [15, 60, 15],
@@ -19,8 +18,7 @@ export function vibrate(kind: HapticKind) {
   navigator.vibrate(pattern as number | number[]);
 }
 
-// Tout élément portant data-haptic="light|success|error" fait vibrer au clic :
-// aucun code à répéter dans chaque bouton.
+// vibre au clic sur tout élément data-haptic
 export function HapticsListener() {
   const enabled = useHapticsEnabled();
 

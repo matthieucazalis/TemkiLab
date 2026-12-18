@@ -6,7 +6,7 @@ const OPEN_PATHS = [
   "/forgot-password",
   "/reset-password",
   "/legal",
-  // l'API répond elle-même 401 en JSON (pas de redirection vers /login)
+  // l'API répond 401 en JSON
   "/api/v1",
   "/api-docs",
 ];
@@ -19,19 +19,19 @@ export const authConfig = {
       const isLoggedIn = !!auth?.user;
       const path = nextUrl.pathname;
 
-      // accueil = simulateur : accessible à tous (la connexion sert aux setups)
+      // accueil ouvert à tous
       if (path === "/") return true;
 
-      // pages accessibles à tous (ex. lien d'invitation)
+      // pages ouvertes à tous
       if (OPEN_PATHS.some((p) => path === p || path.startsWith(`${p}/`)))
         return true;
 
-      // pages de connexion : inutiles si on est déjà connecté
+      // pages de connexion inutiles si connecté
       if (AUTH_PAGES.some((p) => path === p || path.startsWith(`${p}/`))) {
         return isLoggedIn ? Response.redirect(new URL("/", nextUrl)) : true;
       }
 
-      // tout le reste exige une session
+      // le reste exige une session
       return isLoggedIn;
     },
     jwt({ token, user }) {

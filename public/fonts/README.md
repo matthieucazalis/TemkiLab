@@ -8,8 +8,8 @@ majuscules (`uppercase`).
 
 ## À faire une fois
 
-1. Télécharge la police sur https://velvetyne.fr/fonts/outward/ (lien « Get this
-   typeface » de la fiche freefaces.gallery).
+1. Télécharge la police sur https://velvetyne.fr/fonts/outward/ (lien 'Get this
+   typeface' de la fiche freefaces.gallery).
 2. Copie la coupe Block dans ce dossier, avec exactement ces noms :
    - `Outward-Block.woff2` (si le zip contient un fichier web .woff2),
    - `Outward-Block.otf` (le fichier .otf du zip, renommé si besoin).

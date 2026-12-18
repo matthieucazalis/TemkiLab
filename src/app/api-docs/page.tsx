@@ -2,8 +2,7 @@ import { openApiSpec } from "@/lib/openapi";
 
 export const metadata = { title: "API" };
 
-// Documentation générée à partir de la description OpenAPI : une seule source
-// de vérité. Texte volontairement en anglais (documentation technique).
+// documentation générée depuis la description OpenAPI
 export default function ApiDocsPage() {
   type Operation = {
     summary: string;

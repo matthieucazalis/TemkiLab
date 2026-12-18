@@ -1,9 +1,6 @@
 import { prisma } from "@/lib/prisma";
 
-// Lecture du catalogue pour le simulateur : boîtiers et objectifs.
-// Seule couche autorisée à parler à Prisma pour ces données (comme user.service
-// pour les comptes). On ne sélectionne que les champs utiles à l'écran : moins
-// de données envoyées au navigateur, et rien d'interne qui fuit par accident.
+// lecture du catalogue (seule couche vers Prisma)
 const profileSelect = {
   id: true,
   name: true,
@@ -26,8 +23,7 @@ const lensSelect = {
   coverage: true,
 } as const;
 
-// Du plus petit capteur au plus grand : le facteur de recadrage décroît quand
-// le capteur grandit (Micro 4/3 ×2, APS-C ×1,5, plein format ×1, moyen format).
+// du plus petit au plus grand capteur
 export async function listCameraProfiles() {
   return prisma.cameraProfile.findMany({
     select: profileSelect,
@@ -35,7 +31,7 @@ export async function listCameraProfiles() {
   });
 }
 
-// Classés par marque, puis par focale : c'est l'ordre des <optgroup> du menu.
+// objectifs triés par marque puis focale
 export async function listLenses() {
   return prisma.lens.findMany({
     select: lensSelect,

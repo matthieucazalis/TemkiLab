@@ -5,7 +5,7 @@ import { SceneThumb } from "@/components/simulator/scene-layers";
 import { useT } from "@/i18n/client";
 import { findScene, resolveSceneId } from "@/lib/simulator/scenes";
 
-// Les noms de scènes existent déjà dans la pellicule du simulateur.
+// noms de scènes (clés de traduction)
 const SCENE_KEYS = {
   chart: "simulator.stage.sceneChart",
   landscape: "simulator.stage.sceneLandscape",
@@ -15,8 +15,7 @@ const SCENE_KEYS = {
   stickman: "simulator.stage.sceneStickman",
 } as const;
 
-// La vignette d'un setup : la scène dessinée, ou un quadrillage pour la mire.
-// `children` : pastilles à poser sur l'image (favori, partage…).
+// vignette d'un setup (scène ou mire)
 export function SetupArt({
   sceneId,
   idPrefix,
@@ -59,7 +58,7 @@ export function SetupArt({
   );
 }
 
-// « 85 mm  f/1.8  4:5 », sans unité à traduire.
+// ligne de réglages : focale, ouverture, ratio
 export function specLine(
   summary: { focal: number; aperture: number; ratio: string },
   number: (value: number) => string,

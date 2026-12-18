@@ -1,8 +1,7 @@
 import { PreferencesBar } from "@/components/preferences-bar";
 import { SiteFooter } from "@/components/shell/site-footer";
 
-// Page « classique » (réglages, profil, setups) : le titre est dans une
-// colonne à gauche, le contenu à droite. Sur mobile, tout s'empile.
+// mise en page classique : titre à gauche, contenu à droite
 export async function PageShell({
   title,
   intro,

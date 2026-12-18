@@ -29,7 +29,7 @@ describe("presets", () => {
   let lensId = "";
 
   beforeAll(async () => {
-    // Un objectif de test, pour vérifier la liaison sans dépendre du seed
+    // objectif de test
     const lens = await prisma.lens.create({
       data: {
         brand: "Test",
@@ -118,7 +118,7 @@ describe("presets", () => {
       PresetNotFoundError,
     );
 
-    // rien n'a bougé chez le propriétaire
+    // propriétaire inchangé
     const intact = await getPreset(owner.id, secret.id);
     expect(intact?.name).toBe("Privé");
     expect(intact?.isFavorite).toBe(false);

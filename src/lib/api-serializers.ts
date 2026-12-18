@@ -1,6 +1,4 @@
-// Représentations publiques : on liste explicitement les champs exposés (jamais
-// d'objet Prisma brut, pour ne pas laisser échapper une colonne sensible).
-// Ajoute ici un serializer par ressource que ton API expose.
+// champs exposés explicitement par l'API
 type UserLike = {
   id: string;
   name: string;

@@ -1,16 +1,14 @@
-// Ce que les commandes du panneau proposent : plage de focale, ouvertures
-// disponibles. Fonctions pures, testées à part de l'interface.
+// choix proposés par les commandes
 import type { LensConstraint } from "./reducer";
 import type { SimulatorState } from "@/lib/validators/simulator";
 
-// Largeur de la scène de référence du rendu de test, en mm équivalent 24x36.
-// En dessous, on ne peut pas être plus large que la « photo » : le zoom reste ×1.
+// focale de la scène de référence (24x36)
 export const REFERENCE_FOCAL_EQ = 24;
 
-// Plage du curseur quand aucun objectif ne la limite (mode Général).
+// plage du curseur en mode Général
 export const GENERAL_FOCAL_RANGE = { min: 10, max: 600 } as const;
 
-// Ouvertures usuelles (pleins diaphragmes, plus 1,2 et 1,8).
+// ouvertures usuelles
 export const STANDARD_APERTURES = [
   1, 1.2, 1.4, 1.8, 2, 2.8, 4, 5.6, 8, 11, 16, 22,
 ] as const;
@@ -19,8 +17,7 @@ type Mode = SimulatorState["mode"];
 
 export type FocalRange = { min: number; max: number; locked: boolean };
 
-// En mode Profil avec un objectif choisi, c'est sa plage qui compte.
-// Une focale fixe (min = max) verrouille le curseur.
+// plage de focale selon l'objectif
 export function focalRange(
   mode: Mode,
   lens: LensConstraint | null,
@@ -35,8 +32,7 @@ export function focalRange(
   return { ...GENERAL_FOCAL_RANGE, locked: false };
 }
 
-// Ouverture la plus grande permise : celle de l'objectif en mode Profil,
-// aucune limite sinon.
+// ouverture maximale permise
 export function apertureFloor(
   mode: Mode,
   lens: LensConstraint | null,
@@ -44,9 +40,7 @@ export function apertureFloor(
   return mode === "PROFILE" && lens ? lens.maxAperture : null;
 }
 
-// Liste croissante des ouvertures proposées. `floor` ajoute l'ouverture exacte
-// de l'objectif (ex. f/4.5) même si ce n'est pas une valeur usuelle, et
-// `current` garantit que la valeur affichée existe toujours dans le menu.
+// liste croissante des ouvertures proposées
 export function availableApertures(
   floor: number | null,
   current?: number,

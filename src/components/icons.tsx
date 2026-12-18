@@ -17,8 +17,7 @@ import {
   User,
 } from "@getpapillon/papicons";
 
-// Point unique pour les icônes du site (jeu Papicons, licence MIT).
-// Pour changer une icône, on ne modifie que cette table.
+// table unique des icônes du site
 const ICONS = {
   logo: Camera,
   security: Lock,
@@ -40,7 +39,7 @@ const ICONS = {
 
 export type AppIconName = keyof typeof ICONS;
 
-// La couleur « currentColor » suit le texte : thème clair/sombre automatique.
+// icône qui suit la couleur du texte
 export function AppIcon({
   name,
   size = 20,
@@ -50,4 +49,28 @@ export function AppIcon({
 }) {
   const Icon = ICONS[name];
   return <Icon size={size} color="currentColor" />;
+}
+
+// étoile des favoris
+export function StarIcon({
+  filled = true,
+  size = 14,
+}: {
+  filled?: boolean;
+  size?: number;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill={filled ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinejoin="round"
+    >
+      <path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" />
+    </svg>
+  );
 }

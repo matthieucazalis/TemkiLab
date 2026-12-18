@@ -25,7 +25,7 @@ export default async function AuthLayout({
           <PreferencesBar />
         </header>
 
-        {/* m-auto : centré quand il y a de la place, défilant sans rien couper sinon */}
+        {/* centré si la place le permet, sinon défilement */}
         <main
           id="main-content"
           className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 sm:px-10 lg:px-14"

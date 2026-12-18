@@ -27,7 +27,7 @@ const fr = {
   language: "Langue",
   theme: "Thème",
   unknownUser: "Utilisateur supprimé",
-  notAvailable: "—",
+  notAvailable: "-",
   offlineTitle: "Tu es hors ligne",
   offlineText:
     "TemkiLab a besoin d'une connexion pour afficher ton contenu. Aucune donnée n'est conservée sur cet appareil.",
@@ -61,7 +61,7 @@ const en: DeepStrings<typeof fr> = {
   language: "Language",
   theme: "Theme",
   unknownUser: "Deleted user",
-  notAvailable: "—",
+  notAvailable: "-",
   offlineTitle: "You are offline",
   offlineText:
     "TemkiLab needs a connection to show your content. No data is kept on this device.",
@@ -96,7 +96,7 @@ const de: DeepStrings<typeof fr> = {
   language: "Sprache",
   theme: "Design",
   unknownUser: "Gelöschter Benutzer",
-  notAvailable: "—",
+  notAvailable: "-",
   offlineTitle: "Du bist offline",
   offlineText:
     "TemkiLab braucht eine Verbindung, um deine Inhalte anzuzeigen. Auf diesem Gerät werden keine Daten gespeichert.",

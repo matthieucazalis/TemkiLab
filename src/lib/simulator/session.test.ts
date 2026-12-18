@@ -8,7 +8,7 @@ import {
   type SimulatorSession,
 } from "./session";
 
-// Données tirées du seed : reflex APS-C et Micro 4/3, trois objectifs.
+// données du seed
 const catalog: Catalog = {
   profiles: [
     {

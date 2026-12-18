@@ -1,5 +1,4 @@
-// Lance le site (port 3000) et l'application mobile (Expo) en une commande.
-// Détecte l'IP du PC sur le réseau local et la donne à l'app mobile.
+// lance le site et l'application mobile
 import { spawn } from "node:child_process";
 import { networkInterfaces } from "node:os";
 
@@ -8,7 +7,7 @@ function ipLocale() {
   for (const [nom, liste] of Object.entries(networkInterfaces())) {
     for (const a of liste ?? []) {
       if (a.family !== "IPv4" || a.internal) continue;
-      // on ignore les cartes virtuelles (WSL, Docker, VirtualBox, VPN)
+      // ignore les cartes réseau virtuelles
       if (/wsl|vethernet|docker|virtualbox|vmware|vpn|tailscale/i.test(nom))
         continue;
       candidates.push(a.address);

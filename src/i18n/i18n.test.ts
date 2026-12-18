@@ -39,7 +39,7 @@ describe("dictionnaires", () => {
   });
 
   it.each(LOCALES.filter((l) => l !== "fr"))(
-    "%s garde les mêmes variables {…} que le français",
+    "%s garde les mêmes variables {...} que le français",
     (locale) => {
       const other = flatten(messages[locale]);
       for (const [key, text] of Object.entries(fr))
@@ -50,7 +50,7 @@ describe("dictionnaires", () => {
   );
 
   it.each(LOCALES.filter((l) => l !== "fr"))(
-    "%s : les pluriels « a|b » existent dans les deux langues ou aucune",
+    "%s : les pluriels 'a|b' existent dans les deux langues ou aucune",
     (locale) => {
       const other = flatten(messages[locale]);
       for (const [key, text] of Object.entries(fr))

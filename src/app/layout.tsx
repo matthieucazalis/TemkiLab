@@ -19,7 +19,7 @@ const antonSc = Anton_SC({
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: { default: "TemkiLab", template: "%s · TemkiLab" },
+    title: { default: "TemkiLab", template: "%s - TemkiLab" },
     description: t("common.tagline"),
     applicationName: "TemkiLab",
     icons: {

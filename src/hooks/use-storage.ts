@@ -2,14 +2,7 @@
 
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 
-// Équivalent web du hook useStockage vu en cours React Native : se comporte
-// comme useState, mais la valeur survit à la fermeture de l'onglet ou de
-// l'appli (localStorage joue le rôle d'AsyncStorage).
-//  - `validate` protège contre une valeur absente ou modifiée à la main ;
-//  - toute erreur de stockage (mode privé, quota plein) est ignorée : l'appli
-//    continue de fonctionner, simplement sans mémoire ;
-//  - la lecture passe par useSyncExternalStore : le rendu serveur et le premier
-//    rendu client sont identiques (pas d'erreur d'hydratation).
+// comme useState, avec sauvegarde dans le navigateur
 const subscribe = (callback: () => void) => {
   window.addEventListener("storage", callback);
   return () => window.removeEventListener("storage", callback);
@@ -45,8 +38,7 @@ export function useStorage<T>(
     }
   }, [raw, validate]);
 
-  // Les modifications de l'utilisateur dans cette session ; tant qu'il n'a
-  // rien changé, on affiche ce qui est enregistré (ou la valeur initiale).
+  // modifications de la session en cours
   const [edited, setEdited] = useState<T | undefined>(undefined);
   const value = edited ?? stored ?? initial;
 
@@ -61,18 +53,18 @@ export function useStorage<T>(
       try {
         window.localStorage.setItem(key, JSON.stringify(next));
       } catch {
-        /* ignoré */
+      // erreur ignorée
       }
     },
     [enabled, key, value],
   );
 
-  // Efface le brouillon enregistré et revient à la valeur initiale
+  // efface le brouillon et revient au départ
   const reset = useCallback(() => {
     try {
       window.localStorage.removeItem(key);
     } catch {
-      /* ignoré */
+    // erreur ignorée
     }
     setEdited(undefined);
   }, [key]);

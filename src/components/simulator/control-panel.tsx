@@ -20,7 +20,7 @@ const SELECT_CLASS =
 
 type Props = {
   sim: SimulatorState;
-  scene: Scene | null; // null : la mire, qui n'a pas de mise au point
+  scene: Scene | null; // null : la mire, sans mise au point
   profiles: readonly CatalogProfile[];
   lenses: readonly CatalogLens[];
   profile: CatalogProfile | null;
@@ -28,7 +28,7 @@ type Props = {
   dispatch: (action: SessionAction) => void;
 };
 
-// Regroupe les objectifs par marque (la liste arrive déjà triée par marque).
+// regroupe les objectifs par marque
 function groupByBrand(lenses: readonly CatalogLens[]) {
   const groups = new Map<string, CatalogLens[]>();
   for (const lens of lenses) {
@@ -61,7 +61,7 @@ export function ControlPanel({
     const focal =
       item.focalMin === item.focalMax
         ? `${item.focalMin} mm`
-        : `${item.focalMin}–${item.focalMax} mm`;
+        : `${item.focalMin}-${item.focalMax} mm`;
     return `${item.model}, ${focal}, f/${number(item.maxAperture)}`;
   }
 

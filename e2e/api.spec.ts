@@ -21,7 +21,7 @@ test.describe("API REST v1", () => {
     expect(body.email).toBe(email);
     expect(JSON.stringify(body)).not.toContain("passwordHash");
 
-    // une écriture avec le seul cookie de session est refusée (protection CSRF)
+    // écriture avec le seul cookie refusée (CSRF)
     const write = await page.request.put("/api/v1/me/avatar", {
       data: { dataUrl: "data:image/png;base64,AAAA" },
     });

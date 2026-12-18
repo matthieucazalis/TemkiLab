@@ -1,7 +1,4 @@
-// Session du simulateur = l'état (SimulatorState, ce qu'on sauvegardera dans un
-// preset) + les choix du catalogue (quel boîtier, quel objectif).
-// Les règles restent dans reducer.ts ; ici on ajoute seulement la sélection.
-// Fonctions pures, sans React : le hook et les tests s'en servent tels quels.
+// session = état du simulateur + choix du catalogue
 import {
   applyAction,
   normalizeState,
@@ -16,8 +13,7 @@ import {
   type SimulatorState,
 } from "@/lib/validators/simulator";
 
-// Une ligne du catalogue (celle que renvoie catalog.service) est acceptée
-// telle quelle : ces types ne décrivent que les champs dont l'écran se sert.
+// ligne du catalogue (champs utilisés seulement)
 export type CatalogProfile = ProfileConstraint & {
   id: string;
   name: string;
@@ -63,8 +59,7 @@ export type Selection = {
   constraints: SimulatorConstraints;
 };
 
-// Retrouve le boîtier et l'objectif choisis. Un identifiant inconnu (catalogue
-// modifié entre-temps) donne simplement « aucun choix ».
+// retrouve le boîtier et l'objectif choisis
 export function resolveSelection(
   session: SimulatorSession,
   catalog: Catalog,
@@ -87,7 +82,7 @@ export function applySessionAction(
     case "setScene": {
       const { constraints } = resolveSelection(session, catalog);
       let sim = applyAction(session.sim, action, constraints);
-      // Un autre décor n'a pas les mêmes distances : on repart du sujet.
+      // autre décor : on repart du sujet
       if (sim.sceneId !== session.sim.sceneId) {
         sim = applyAction(
           sim,
@@ -102,8 +97,7 @@ export function applySessionAction(
       const known = catalog.profiles.some((p) => p.id === action.id);
       if (action.id !== null && !known) return session;
       const next = { ...session, profileId: action.id };
-      // Le nouveau boîtier peut rendre l'état invalide (ratio non débloqué…) :
-      // on le remet dans les règles.
+      // remet l'état dans les règles du boîtier
       const { constraints } = resolveSelection(next, catalog);
       return { ...next, sim: normalizeState(next.sim, constraints) };
     }
@@ -112,7 +106,7 @@ export function applySessionAction(
       const known = catalog.lenses.some((l) => l.id === action.id);
       if (action.id !== null && !known) return session;
       const next = { ...session, lensId: action.id };
-      // Le nouvel objectif replace la focale et l'ouverture dans sa plage.
+      // replace focale et ouverture dans la plage
       const { constraints } = resolveSelection(next, catalog);
       return { ...next, sim: normalizeState(next.sim, constraints) };
     }
@@ -120,7 +114,7 @@ export function applySessionAction(
     default: {
       const { constraints } = resolveSelection(session, catalog);
       const sim = applyAction(session.sim, action, constraints);
-      // Même référence si rien n'a changé : React ne refait aucun rendu.
+      // même référence si rien ne change
       return sim === session.sim ? session : { ...session, sim };
     }
   }

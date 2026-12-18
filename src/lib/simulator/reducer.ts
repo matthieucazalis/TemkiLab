@@ -1,5 +1,4 @@
-// Cœur du simulateur : fonctions PURES, sans React ni base de données.
-// L'interface web, les presets et la télécommande mobile passeront tous par ici.
+// coeur du simulateur : fonctions pures
 import {
   defaultRatio,
   flipOrientation,

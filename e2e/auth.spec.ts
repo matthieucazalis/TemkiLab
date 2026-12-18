@@ -18,7 +18,7 @@ test.describe("authentification", () => {
     await page.getByRole("button", { name: "Se déconnecter" }).click();
     await expect(page).toHaveURL(/\/login/);
 
-    // la session est bien terminée
+    // session bien terminée
     await page.goto("/setups");
     await expect(page).toHaveURL(/\/login/);
   });

@@ -44,7 +44,7 @@ export function AvatarUploader({
         return;
       }
       setStatus({ kind: "success", text: result.success ?? "" });
-      if (haptics) vibrate("success"); // équivalent web d'expo-haptics Success
+      if (haptics) vibrate("success"); // retour haptique de réussite
       router.refresh();
     });
   };
@@ -58,9 +58,7 @@ export function AvatarUploader({
     });
   };
 
-  // Les <input type="file"> restent cachés : les boutons les déclenchent, ce qui
-  // garde un focus clavier propre. « capture » ouvre l'appareil photo du
-  // téléphone ; sur ordinateur, il retombe sur le sélecteur de fichiers.
+  // inputs fichier cachés, déclenchés par les boutons
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-4">

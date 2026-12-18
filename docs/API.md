@@ -1,7 +1,10 @@
 # API REST (v1)
 
-API branchée sur les mêmes services métier que l'interface web. Elle sert l'**application mobile** (`mobile/`)
+API branchée sur les mêmes services métier que l'interface web. Elle est conçue pour l'**application mobile** (en pause)
 et reste utilisable par tout autre client.
+
+> **État actuel** : seuls l'authentification par jeton, le profil et la photo sont exposés. Les **setups** et le **catalogue**
+> (boîtiers, objectifs) ne sont accessibles que par l'interface web ; ils sont prévus dans la roadmap (voir ci-dessous).
 
 - Description machine : `GET /api/v1/openapi.json` (OpenAPI 3.0) — page lisible : `/api-docs`
 - Source de vérité : `src/lib/openapi.ts` (un test vérifie que chaque chemin décrit a bien un `route.ts`)
@@ -29,6 +32,23 @@ Le jeton : 256 bits aléatoires, **valable 30 jours**, stocké **haché** (SHA-2
 | `GET /me`                             | Utilisateur connecté               | —                                  |
 | `PUT /me/avatar`, `DELETE /me/avatar` | Photo de profil (data URL, 256 px) | `dataUrl`                          |
 
+## Routes prévues (pas encore implémentées)
+
+À ajouter avec la reprise du mobile. Les données de base existent déjà dans les services ; il reste les routes, les
+serializers et la description OpenAPI.
+
+| Méthode et chemin            | Rôle                                  | Service                          |
+| ---------------------------- | ------------------------------------- | -------------------------------- |
+| `GET /camera-profiles`       | Boîtiers du catalogue                 | `listCameraProfiles`             |
+| `GET /lenses`                | Objectifs du catalogue                | `listLenses`                     |
+| `GET /presets`               | Setups de l'utilisateur               | `listPresets`                    |
+| `POST /presets`              | Enregistrer un setup (état revalidé)  | `createPreset` + `savePresetSchema` |
+| `PATCH /presets/{id}`        | Renommer / mettre en favori           | `renamePreset`, `setPresetFavorite` |
+| `DELETE /presets/{id}`       | Supprimer un setup                    | `deletePreset`                   |
+
+Erreurs métier à traduire dans `domainError()` : `PresetNotFoundError` → 404, `PresetLimitError` → 422 (limite de 50 setups).
+Le champ `state` d'un setup suit le schéma `simulatorStateSchema` (voir [SIMULATEUR.md](SIMULATEUR.md)).
+
 ## Codes de réponse
 
 | Code            | Signification                                                                   |
@@ -49,4 +69,4 @@ Le jeton : 256 bits aléatoires, **valable 30 jours**, stocké **haché** (SHA-2
 2. Traduire les erreurs métier en HTTP dans `domainError()` (`src/lib/api.ts`).
 3. Ne jamais renvoyer un objet Prisma brut : passer par un serializer (`src/lib/api-serializers.ts`).
 4. Décrire la route dans `src/lib/openapi.ts`.
-5. Ajouter la fonction correspondante dans `mobile/src/api/client.ts`.
+5. Si un client mobile existe : ajouter la fonction correspondante dans son client d'API.

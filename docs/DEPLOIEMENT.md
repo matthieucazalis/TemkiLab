@@ -1,5 +1,9 @@
 # Déploiement
 
+> **Développement local** : `docker-compose.yml` (à la racine) lance PostgreSQL 17 (base `temkilab`, utilisateur `postgres`,
+> mot de passe `password`, port 5432) et un service `migrate` qui applique les migrations. Les fichiers de production
+> (`docker-compose.prod.yml`, `.env.prod.example`) sont décrits ci-dessous.
+
 ## Prérequis
 
 Docker et Docker Compose. Aucun autre outil n'est nécessaire sur le serveur.
@@ -31,7 +35,10 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
 Trois services démarrent dans l'ordre : `db` (PostgreSQL), `migrate` (applique
 les migrations puis s'arrête), `app` (l'application, sur le port 3000 de la machine).
 
-## Jeu de démonstration (facultatif)
+## Catalogue et jeu de démonstration
+
+Le catalogue (boîtiers, objectifs) est créé par le seed : **sans lui, le simulateur n'a aucun boîtier ni objectif à proposer**.
+À lancer une fois après le premier démarrage (il crée aussi le compte de démonstration, à supprimer ou à changer en production).
 
 ```bash
 docker compose -f docker-compose.prod.yml --env-file .env.prod run --rm migrate npx tsx prisma/seed.mts
@@ -71,6 +78,5 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod exec db \
 
 ## Application mobile
 
-Le serveur déployé sert aussi l'API de l'application mobile (`/api/v1`). Pour un **`.apk` installé** (hors Expo Go), le site
-doit être en **HTTPS** : Android refuse le trafic `http://` non chiffré. Voir `mobile/README.md` (section « Installer l'application
-sans Expo Go »).
+En pause. Le serveur déployé expose déjà l'API `/api/v1` (voir [API.md](API.md)) ; un `.apk` installé (hors Expo Go) exigera
+que le site soit en **HTTPS**, Android refusant le trafic `http://` non chiffré.

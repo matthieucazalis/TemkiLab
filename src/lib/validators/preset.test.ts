@@ -3,6 +3,7 @@ import {
   presetNameSchema,
   renamePresetSchema,
   savePresetSchema,
+  sharePresetSchema,
 } from "./preset";
 import { DEFAULT_SIMULATOR_STATE } from "./simulator";
 
@@ -78,5 +79,34 @@ describe("renamePresetSchema", () => {
 
   it("refuse un nom invalide", () => {
     expect(renamePresetSchema.safeParse({ id: "p1", name: "x" }).success).toBe(false);
+  });
+});
+
+describe("sharePresetSchema", () => {
+  it("normalise l'email comme à la connexion", () => {
+    const result = sharePresetSchema.parse({
+      presetId: "p1",
+      email: "  Camille@Exemple.FR ",
+    });
+    expect(result.email).toBe("camille@exemple.fr");
+  });
+
+  it("refuse un email invalide, avec la bonne clé de traduction", () => {
+    const result = sharePresetSchema.safeParse({ presetId: "p1", email: "pas-un-email" });
+    expect(result.success).toBe(false);
+    if (!result.success) expect(result.error.issues[0].message).toBe("validation.email");
+  });
+
+  it("refuse un email démesuré ou un identifiant vide", () => {
+    expect(
+      sharePresetSchema.safeParse({ presetId: "p1", email: `${"a".repeat(250)}@x.fr` }).success,
+    ).toBe(false);
+    expect(sharePresetSchema.safeParse({ presetId: "", email: "a@b.fr" }).success).toBe(false);
+  });
+
+  it("ignore les champs ajoutés par le formulaire", () => {
+    expect(
+      sharePresetSchema.safeParse({ presetId: "p1", email: "a@b.fr", $ACTION_ID_x: "" }).success,
+    ).toBe(true);
   });
 });

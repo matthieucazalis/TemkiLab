@@ -4,11 +4,8 @@ import { usePathname } from "next/navigation";
 import { ThemedPhoto } from "@/components/auth/themed-photo";
 import { useT } from "@/i18n/client";
 
-// Le panneau photo des pages d'authentification. La photo suit le thème (voir
-// themed-photo.tsx) ; le voile dégradé garantit un texte lisible (contraste
-// mesuré ≥ 5,7:1 au pire) et s'estompe par paliers pour ne pas marquer de bande.
-// Il est réglé par photo : les arbres, très clairs, demandent un voile plus fort
-// que le crépuscule.
+// Le panneau photo des pages d'authentification
+
 const SCRIM_LIGHT_PHOTO =
   "linear-gradient(to top, rgb(6 8 5 / 0.8) 0%, rgb(6 8 5 / 0.62) 30%, rgb(6 8 5 / 0.42) 40%, rgb(6 8 5 / 0.22) 50%, rgb(6 8 5 / 0.08) 58%, rgb(6 8 5 / 0) 66%)";
 const SCRIM_DARK_PHOTO =

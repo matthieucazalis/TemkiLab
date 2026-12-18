@@ -62,6 +62,10 @@ const fr = {
     belowReference:
       "Cette focale est plus large que la scène de référence : le rendu reste à sa largeur maximale.",
   },
+  shared: {
+    banner:
+      "Setup partagé par {name}. Enregistre-le pour en garder ta propre copie.",
+  },
   focus: {
     title: "Mise au point",
     hint: "Clique sur l'image pour choisir le point net : le zoom se fait sur ce point.",
@@ -158,6 +162,10 @@ const en: DeepStrings<typeof fr> = {
       "This lens does not fully cover this camera's sensor: the image corners would be black.",
     belowReference:
       "This focal length is wider than the reference scene: the render stays at its widest.",
+  },
+  shared: {
+    banner:
+      "Setup shared by {name}. Save it to keep your own copy.",
   },
   focus: {
     title: "Focus",
@@ -256,6 +264,10 @@ const de: DeepStrings<typeof fr> = {
       "Dieses Objektiv deckt den Sensor dieser Kamera nicht vollständig ab: Die Bildecken wären schwarz.",
     belowReference:
       "Diese Brennweite ist weitwinkliger als die Referenzszene: Die Darstellung bleibt bei ihrer größten Weite.",
+  },
+  shared: {
+    banner:
+      "Setup geteilt von {name}. Speichere es, um eine eigene Kopie zu behalten.",
   },
   focus: {
     title: "Fokus",

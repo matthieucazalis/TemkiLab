@@ -8,6 +8,11 @@ export const PRESET_LIMITS = {
   perUser: 50, // setups enregistrés par compte
 } as const;
 
+export const SHARE_LIMITS = {
+  perPreset: 20, // comptes avec lesquels un même setup peut être partagé
+  receivedPerUser: 100, // setups qu'un compte peut recevoir au total
+} as const;
+
 // Les messages d'erreur sont des clés de traduction (voir validators/messages.ts)
 export const presetNameSchema = z
   .string()
@@ -36,3 +41,15 @@ export const renamePresetSchema = z.object({
 });
 
 export const presetIdSchema = idSchema;
+
+// Partage par email : on cherche un compte existant. L'email est normalisé
+// comme à la connexion (espaces retirés, minuscules).
+export const sharePresetSchema = z.object({
+  presetId: idSchema,
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .max(254, "validation.email")
+    .email("validation.email"),
+});

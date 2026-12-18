@@ -6,8 +6,9 @@ import { getT } from "@/i18n/server";
 import { auth, signOut } from "@/lib/auth";
 import { getUserById } from "@/services/user.service";
 
-// Coque commune à toutes les pages : une rail verticale à gauche (comme le
-// flanc d'un boîtier) sur ordinateur, une barre en bas sur mobile.
+// Coque commune à toutes les pages : une barre latérale mate sur ordinateur,
+// une barre en bas sur mobile. Pas d'ombre, pas de forme flottante : un aplat
+// légèrement plus sombre que la page, séparé d'un simple filet.
 // Le contenu de chaque page décide lui-même de sa hauteur (le simulateur
 // occupe tout l'écran, les autres pages défilent).
 export async function AppShell({ children }: { children: React.ReactNode }) {
@@ -28,17 +29,17 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
     <>
       <nav
         aria-label={t("nav.mainLabel")}
-        className="fixed bottom-3 left-3 top-3 z-40 hidden w-16 flex-col items-center justify-between rounded-3xl bg-sidebar py-4 text-sidebar-foreground shadow-[0_8px_30px_-12px_rgba(27,36,48,0.35)] md:flex"
+        className="fixed inset-y-0 left-0 z-40 hidden w-[5.5rem] flex-col items-center justify-between border-r border-sidebar-border bg-sidebar py-5 text-sidebar-foreground md:flex"
       >
-        <div className="flex flex-col items-center gap-6">
+        <div className="flex flex-col items-center gap-7">
           <Link
             href="/"
             title={t("common.appName")}
             aria-label={t("nav.home")}
-            className="flex size-11 items-center justify-center rounded-full bg-sidebar-accent outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+            className="flex size-10 items-center justify-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
           >
-            <span style={{ color: "var(--coat-a)" }}>
-              <AppIcon name="logo" size={24} />
+            <span style={{ color: "var(--coat-b)" }}>
+              <AppIcon name="logo" size={28} />
             </span>
           </Link>
           <NavLinks items={items} orientation="rail" />
@@ -65,7 +66,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
                   type="submit"
                   title={t("auth.logout")}
                   aria-label={t("auth.logout")}
-                  className="flex size-9 items-center justify-center rounded-lg text-sidebar-foreground/60 outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+                  className="flex size-9 items-center justify-center rounded-lg text-sidebar-foreground/70 outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
                 >
                   <AppIcon name="logout" size={20} />
                 </button>
@@ -86,12 +87,12 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
 
       <nav
         aria-label={t("nav.mainLabel")}
-        className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex rounded-3xl bg-sidebar px-1 text-sidebar-foreground shadow-[0_8px_30px_-12px_rgba(27,36,48,0.4)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-sidebar-border bg-sidebar pb-[env(safe-area-inset-bottom)] text-sidebar-foreground md:hidden"
       >
         <NavLinks items={[...items, accountItem]} orientation="bar" />
       </nav>
 
-      <div className="min-h-dvh pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-[5.5rem]">
+      <div className="min-h-dvh pb-[calc(3.75rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-[5.5rem]">
         {children}
       </div>
     </>

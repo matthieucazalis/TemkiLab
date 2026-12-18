@@ -25,6 +25,10 @@ export async function deleteAccount(userId: string, password: string) {
     await tx.apiToken.deleteMany({ where: { userId } });
     // La ligne User reste (anonymisée) : ses setups doivent donc être effacés.
     await tx.simulationPreset.deleteMany({ where: { userId } });
+    // Setups reçus d'autres comptes : la ligne User reste (anonymisée), donc
+    // ces partages ne partiraient pas tout seuls. Ceux de ses propres setups
+    // sont partis avec eux (suppression en cascade).
+    await tx.presetShare.deleteMany({ where: { recipientId: userId } });
 
     await tx.user.update({
       where: { id: userId },
@@ -70,6 +74,17 @@ export async function exportUserData(userId: string) {
       createdAt: true,
       lens: { select: { brand: true, model: true } },
       cameraProfile: { select: { name: true } },
+      // nombre de comptes avec qui il est partagé (sans leurs emails : ce sont
+      // des données de tiers)
+      _count: { select: { shares: true } },
+    },
+  });
+  const sharedWithMe = await prisma.presetShare.findMany({
+    where: { recipientId: userId },
+    orderBy: { createdAt: "asc" },
+    select: {
+      createdAt: true,
+      preset: { select: { name: true, user: { select: { name: true } } } },
     },
   });
 
@@ -78,5 +93,10 @@ export async function exportUserData(userId: string) {
     exportedAt: new Date().toISOString(),
     profile: { ...profile, hasAvatar: avatar !== null },
     presets,
+    sharedWithMe: sharedWithMe.map((share) => ({
+      presetName: share.preset.name,
+      sharedBy: share.preset.user.name,
+      receivedAt: share.createdAt,
+    })),
   };
 }

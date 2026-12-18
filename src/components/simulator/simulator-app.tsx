@@ -46,11 +46,13 @@ export function SimulatorApp({
   profiles,
   lenses,
   initialSession,
+  sharedBy,
   legalLinks,
 }: {
   profiles: CatalogProfile[];
   lenses: CatalogLens[];
   initialSession?: SimulatorSession; // un setup enregistré à rouvrir
+  sharedBy?: string; // nom de qui a partagé le setup ouvert, le cas échéant
   legalLinks?: React.ReactNode;
 }) {
   const t = useT();
@@ -199,6 +201,14 @@ export function SimulatorApp({
           <PreferencesBar />
         </div>
         <div className="flex-1 space-y-7 p-5">
+          {sharedBy !== undefined && (
+            <p
+              role="status"
+              className="rounded-lg bg-muted px-3 py-2.5 text-sm text-muted-foreground"
+            >
+              {t("simulator.shared.banner", { name: sharedBy })}
+            </p>
+          )}
           <ControlPanel
             sim={sim}
             scene={scene}

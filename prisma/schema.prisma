@@ -21,6 +21,7 @@ model User {
   passwordResets PasswordResetToken[]
   apiTokens      ApiToken[]
   presets        SimulationPreset[]
+  receivedShares PresetShare[] @relation("ReceivedShares")
 }
 
 model ApiToken {
@@ -110,6 +111,7 @@ model SimulationPreset {
   lens            Lens?          @relation(fields: [lensId], references: [id], onDelete: SetNull)
   cameraProfileId String?
   cameraProfile   CameraProfile? @relation(fields: [cameraProfileId], references: [id], onDelete: SetNull)
+  shares          PresetShare[]
 
   @@index([userId, createdAt])
 }
@@ -122,4 +124,19 @@ model PairingSession {
   failedAttempts Int      @default(0)
 
   @@index([expiresAt])
+}
+
+// Un setup partagé avec un autre compte. Le destinataire peut l'ouvrir et en
+// garder une copie ; il ne peut ni le modifier ni le supprimer. Le partage
+// disparaît avec le setup ou avec le compte destinataire.
+model PresetShare {
+  id          String           @id @default(cuid())
+  presetId    String
+  recipientId String
+  createdAt   DateTime         @default(now())
+  preset      SimulationPreset @relation(fields: [presetId], references: [id], onDelete: Cascade)
+  recipient   User             @relation("ReceivedShares", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  @@unique([presetId, recipientId])
+  @@index([recipientId, createdAt])
 }
